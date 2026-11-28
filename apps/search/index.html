@@ -69,7 +69,8 @@
   .slim-extra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .why-line { color: var(--warn); font-size: 0.8rem; margin: 6px 0 0; }
   .head-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-  .save-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
+  .save-row { display: flex; flex-wrap: nowrap; justify-content: center; gap: 6px; margin-top: 6px; }
+  .save-row button { font-size: 0.8rem; white-space: nowrap; }
   .slim-label { font-size: 0.72rem; font-weight: bold; margin: 0 0 3px 6px; }
   .slim-row { display: flex; flex-wrap: wrap; gap: 2px 4px; border: 1.5px solid var(--muted); border-radius: 16px; padding: 3px 8px; }
   .slim { display: flex; align-items: center; gap: 6px; background: none; border: 2px solid transparent; border-radius: 8px; padding: 3px 6px; font-size: 0.82rem; text-align: center; }
@@ -152,7 +153,7 @@
   .slot .made-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 6px; font-size: 0.82rem; }
   .slot .made-row select { padding: 3px 5px; font-size: 0.82rem; }
   .picker.small { height: clamp(230px, calc(100vh - 420px), 330px); margin-top: 8px; }
-  .credits { font-size: 0.82rem; margin: 10px 0 0; }
+  .credits { font-size: 0.8rem; line-height: 1.3; margin: 6px 0 0; }
   .credits a { color: var(--accent); }
   .roles { display: grid; gap: 8px; margin-top: 14px; }
   .roles label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.9rem; }
@@ -160,9 +161,11 @@
   select, input[type="search"] { font-family: inherit; font-size: 0.9rem; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); max-width: 100%; }
   input[type="search"] { width: 100%; margin: 12px 0; }
 
-  .current svg { display: block; width: 100%; max-width: 250px; height: auto; margin: 0 auto 8px; }
-  .blazon { font-size: 1rem; font-style: italic; margin: 0 0 8px; text-align: center; overflow-wrap: anywhere; }
-  .search-link { display: block; text-align: center; background: var(--accent); color: #fff; text-decoration: none; padding: 8px 10px; border-radius: 6px; font-size: 0.9rem; }
+  /* The shield shrinks with the window's height, so that the blazon, the search
+     button, the save buttons and the artist credits all fit without scrolling. */
+  .current svg { display: block; height: clamp(140px, calc(100vh - 510px), 300px); width: auto; max-width: 100%; margin: 0 auto 6px; }
+  .blazon { font-size: 0.9rem; line-height: 1.25; font-style: italic; margin: 0 0 6px; text-align: center; overflow-wrap: anywhere; }
+  .search-link { display: block; text-align: center; background: var(--accent); color: #fff; text-decoration: none; padding: 6px 8px; border-radius: 6px; font-size: 0.88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .search-link:hover { background: #453a6b; }
   .note { font-size: 0.82rem; color: var(--muted); margin: 10px 0 0; }
   .palette-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 14px; font-size: 0.95rem; }
@@ -423,7 +426,7 @@ const TEXT = {
   fewNeedColour: 'Few shields are possible - please pick a colour',     // DRAFT
   fewSuggestions: 'Few shields are possible with these choices.',       // DRAFT
   noSuggestions: 'No shield is possible with these choices.',           // DRAFT
-  searchLink: 'Search the Ordinary & Armorial for this',               // DRAFT
+  searchLink: 'Search the O&A for this design ->',
   // The three buttons asked for in November 2026 (the maintainer's words).
   clearAll: 'clear all',
   savePng: 'save as png',
@@ -2184,7 +2187,7 @@ function renderCurrent() {
     (problems.length || augmented ? `<ul class="problems">${problems.map(p =>
       `<li>${esc(ruleText(p))}${p.sena ? ` (SENA ${esc(p.sena)})` : ''}</li>`).join('')}` +
       `${augmented ? `<li>${esc(TEXT.augmentation)}</li>` : ''}</ul>` : '') +
-    (patterns.length ? `<a class="search-link" href="${esc(complexSearchURL(patterns))}" target="_blank" rel="noopener">${esc(TEXT.searchLink)} →</a>` : '') +
+    (patterns.length ? `<a class="search-link" href="${esc(complexSearchURL(patterns))}" target="_blank" rel="noopener">${esc(TEXT.searchLink)}</a>` : '') +
     (needs && patterns.length ? `<p class="why-line" style="text-align:center">${esc(TEXT.searchNeeds)}</p>` : '') +
     `<div class="save-row"><button class="plain-btn" type="button" data-save="colour">${esc(TEXT.savePng)}</button>` +
     `<button class="plain-btn" type="button" data-save="outlines">${esc(TEXT.saveOutlines)}</button></div>` +
