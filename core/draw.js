@@ -406,7 +406,9 @@ const layer = (group, entry) =>
 // picture is not loaded is drawn as a blob. `field` may be null (not chosen).
 // `mode`: 'colour' (the usual picture), or 'export' / 'lines' for saving as a
 // picture (see newContext above, and export.js, which is what to call).
-export function shieldSVG(field, { title = '', charges = [], mode = 'colour', unknown = 'none' } = {}) {
+// `outlineWidth`: the width of the shield's outline (2 = the usual; a
+// submission form wants the same width as its printed outline: forms.js).
+export function shieldSVG(field, { title = '', charges = [], mode = 'colour', unknown = 'none', outlineWidth = 2 } = {}) {
   // With a chief, the field is drawn in the space below it; inside a
   // bordure, in the space inside that (geometry.js: FRAMES).
   const { frame, entries, variant = null, within = 0, edge = null } = layoutShield(field, charges);
@@ -426,7 +428,7 @@ export function shieldSVG(field, { title = '', charges = [], mode = 'colour', un
     (title ? `<title>${safeTitle}</title>` : '') +
     `<defs><clipPath id="${ctx.id}-shield"><path d="${SHIELD_PATH}"/></clipPath>${ctx.defs.join('')}</defs>` +
     `<g clip-path="url(#${ctx.id}-shield)">${body}</g>` +
-    `<path d="${SHIELD_PATH}" fill="none" stroke="${mode === 'lines' ? '#000' : OUTLINE}" stroke-width="2"/></svg>`;
+    `<path d="${SHIELD_PATH}" fill="none" stroke="${mode === 'lines' ? '#000' : OUTLINE}" stroke-width="${outlineWidth}"/></svg>`;
 }
 
 // A small square of one tincture, for colour pickers.

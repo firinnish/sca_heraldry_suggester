@@ -688,8 +688,13 @@ Read README.md for the layout and ROADMAP.md for what is built and what is next.
   `kingdom_forms/`, filled in the browser with pdf-lib (from cdnjs, as in the
   maintainer's name form filler, https://firinnish.github.io/magicnameformfiller/,
   which this is meant to join one day): the picture on the printed
-  escutcheon (device) or in the box (badge), the blazon, and a second page in
-  outline. Everything else is left for the submitter.
-- Started (November 2026) with Atenveldt, Atlantia, Caid, Drachenwald and the
-  West, to see how it works before adding the rest. Four use the same fillable
-  form; Atlantia's is flat, and the same places on the page are used.
+  escutcheon, the blazon, and a second page in outline. Everything else is
+  left for the submitter.
+- The picture must be EXACTLY the size of the printed escutcheon (forms can
+  be returned for a wrong size). Its position comes from the forms' own
+  drawing instructions, not from a picture of them; the outline is drawn as
+  wide as the printed one (2 points). Check any new kingdom's form the same way.
+- Device forms only: badges wait until they can be drawn off the shield
+  shape (ROADMAP.md, items 17 and 18).
+- Kingdoms so far (November 2026): An Tir, Atenveldt, Atlantia, Caid,
+  Drachenwald, Midrealm, the West, all on Laurel's standard form.

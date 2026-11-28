@@ -559,6 +559,16 @@ here were made with the maintainer; add to it as things are decided.
     Best built together with item 14.
 16. **A point pointed**, and with it "no point pointed with a chevron" (the
     maintainer's parallel-ordinaries rule; the other three pairs are built).
+17. **Generate different outlines and forms of display** (the maintainer,
+    November 2026, for Fable). A design shown other than on the standard
+    escutcheon: a badge has no shield shape (fieldless, or on its own field
+    shape), so its charges must be laid out and drawn afresh for that shape,
+    not cut out of a shield.
+18. **Create badge forms** (the maintainer, November 2026, for Fable). The
+    kingdoms' badge forms are in `kingdom_forms/` and have the same fields as
+    the device forms, with a square box for the emblazon; they wait for item
+    17, because a badge should not be drawn on the shield shape. "Submit
+    this design" offers device forms only until then.
 
 ## Questions waiting for the maintainer
 

@@ -157,7 +157,6 @@
   .kingdoms th { text-align: left; font-weight: normal; padding: 4px 14px 4px 0; }
   .kingdoms td { padding: 4px 14px 4px 0; }
   .kingdoms a { color: var(--accent); font-size: 0.9rem; }
-  .submit-kinds { align-items: center; gap: 8px; }
   .credits { font-size: 0.8rem; line-height: 1.3; margin: 6px 0 0; }
   .credits a { color: var(--accent); }
   .roles { display: grid; gap: 8px; margin-top: 14px; }
@@ -244,7 +243,7 @@ import { plain, divided, isComplete, isNested, leafTinctures, tincturesIn, shiel
 import { layoutShield } from '../../core/layout.js';
 import { shieldSVG, swatchSVG, counterchangedSwatchSVG } from '../../core/draw.js';
 import { shieldPNG } from '../../core/export.js';
-import { KINGDOMS, makeForm } from '../../core/forms.js';
+import { KINGDOMS, makeForm, FORM_PICTURE } from '../../core/forms.js';
 import { shieldPatterns, complexSearchURL } from '../../core/oanda.js';
 import { loadLibrary, loadPicture, loadPictures, getPicture } from '../../core/art.js';
 import { fetchCSV } from '../../core/csv.js';
@@ -393,9 +392,7 @@ const TEXT = {
   credits: 'Artist credits:',
   // "Submit this design" (the last section): each kingdom's form and instructions.
   submitHeading: 'Submit this design',
-  submitHelp: 'The form comes with your design and its blazon already in it, as a coloured copy and an outline copy. Fill in the rest in any PDF reader.', // DRAFT
-  submitKind: 'Which form?',                                            // DRAFT
-  submitKinds: { device: 'device', badge: 'badge' },                    // DRAFT
+  submitHelp: "Each kingdom has its own process for submission. Please consult a human herald before submitting; your herald will need to check that your device is free of conflict and follows all the rules in SENA. Clicking 'generate form' will input the image and blazon you've created into the correct submission form for your kingdom - you'll still need to fill in the rest of the information yourself.",
   generateForm: 'Generate form',
   submitInstructions: 'Instructions for submissions',
   formMaking: 'Making the form…',                                       // DRAFT
@@ -2311,12 +2308,9 @@ function render() {
 }
 
 // ---- "Submit this design": each kingdom's form and its instructions ----------------
-let submitKind = 'device';
+// (Device forms only for now: badges are not drawn on the shield shape. ROADMAP.md.)
 function renderSubmitPanel() {
-  const kinds = Object.entries(TEXT.submitKinds).map(([id, label]) =>
-    `<button class="name-btn" type="button" data-form-kind="${id}" aria-pressed="${submitKind === id}">${esc(label)}</button>`).join('');
   $('submitPanel').innerHTML = `<h2>${esc(TEXT.submitHeading)}</h2><p class="help">${esc(TEXT.submitHelp)}</p>` +
-    `<div class="row submit-kinds"><span>${esc(TEXT.submitKind)}</span> ${kinds}</div>` +
     `<table class="kingdoms">${KINGDOMS.map(k => `<tr><th>${esc(k.name)}</th>` +
       `<td><button class="plain-btn" type="button" data-form="${k.id}">${esc(TEXT.generateForm)}</button></td>` +
       `<td><a href="${esc(k.instructions)}" target="_blank" rel="noopener">${esc(TEXT.submitInstructions)}</a></td></tr>`).join('')}</table>` +
@@ -2331,11 +2325,11 @@ async function generateForm(id) {
   if (note) { note.textContent = TEXT.formMaking; note.hidden = false; }
   try {
     const [colour, outline] = await Promise.all([
-      shieldPNG(shield.field, shield.groups, {}), shieldPNG(shield.field, shield.groups, { outlines: true })]);
-    const bytes = await makeForm(kingdom, submitKind, { colour, outline, blazon: blazon(shield.field, shield.groups) });
+      shieldPNG(shield.field, shield.groups, FORM_PICTURE), shieldPNG(shield.field, shield.groups, { ...FORM_PICTURE, outlines: true })]);
+    const bytes = await makeForm(kingdom, { colour, outline, blazon: blazon(shield.field, shield.groups) });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
-    link.download = `${kingdom.id}-${submitKind}-form.pdf`;
+    link.download = `${kingdom.id}-device-form.pdf`;
     document.body.append(link);
     link.click();
     link.remove();
@@ -2459,7 +2453,6 @@ document.addEventListener('click', e => {
   let refocus = null, assume = false, assumeCharge = false;
   if (d.save) { savePicture(d.save === 'outlines'); return; }
   if (d.form) { generateForm(d.form); return; }
-  if (d.formKind) { submitKind = d.formKind; renderSubmitPanel(); addCollapseButtons(); return; }
   if (d.makeSuggestion) {
     // "make suggestion": the whole design under that button joins the suggestions, pinned.
     const design = pins.get(d.makeSuggestion);

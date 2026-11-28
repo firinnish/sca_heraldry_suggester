@@ -111,9 +111,10 @@ const asPNG = canvas => new Promise((done, fail) =>
 
 // The shield as a PNG: a promise of a Blob.
 //   outlines: true for the lines alone; otherwise coloured in.
-export async function shieldPNG(field, groups = [], { outlines = false, width = PNG_WIDTH } = {}) {
+// `outlineWidth` (optional): the shield outline's width (draw.js: shieldSVG).
+export async function shieldPNG(field, groups = [], { outlines = false, width = PNG_WIDTH, outlineWidth = 2 } = {}) {
   if (outlines) {
-    const { canvas, pen, image } = await dots(shieldSVG(field, { charges: groups, mode: 'lines' }), width);
+    const { canvas, pen, image } = await dots(shieldSVG(field, { charges: groups, mode: 'lines', outlineWidth }), width);
     const d = image.data;
     for (let i = 0; i < d.length; i += 4) {
       const light = (d[i] * 299 + d[i + 1] * 587 + d[i + 2] * 114) / 1000;
@@ -124,7 +125,7 @@ export async function shieldPNG(field, groups = [], { outlines = false, width = 
     pen.putImageData(image, 0, 0);
     return asPNG(canvas);
   }
-  const draw = unknown => dots(shieldSVG(field, { charges: groups, mode: 'export', unknown }), width);
+  const draw = unknown => dots(shieldSVG(field, { charges: groups, mode: 'export', unknown, outlineWidth }), width);
   const [black, white] = await Promise.all([draw('#000'), draw('#fff')]);
   const b = black.image.data, w = white.image.data;
   for (let i = 0; i < b.length; i += 4) {
