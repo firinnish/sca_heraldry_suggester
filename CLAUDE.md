@@ -680,3 +680,16 @@ Read README.md for the layout and ROADMAP.md for what is built and what is next.
 ## Open questions
 - `apps/suggester/heraldry_mvp.html` still has its own older, guessed link
   builder; it should be moved onto `core/` when the suggester is next worked on.
+
+## Submission forms (`core/forms.js`, `kingdom_forms/`)
+- "Submit this design" (last section of the page) gives each kingdom a
+  "Generate form" button and an "Instructions for submissions" link (the
+  maintainer's words and links). The form is the kingdom's own PDF from
+  `kingdom_forms/`, filled in the browser with pdf-lib (from cdnjs, as in the
+  maintainer's name form filler, https://firinnish.github.io/magicnameformfiller/,
+  which this is meant to join one day): the picture on the printed
+  escutcheon (device) or in the box (badge), the blazon, and a second page in
+  outline. Everything else is left for the submitter.
+- Started (November 2026) with Atenveldt, Atlantia, Caid, Drachenwald and the
+  West, to see how it works before adding the rest. Four use the same fillable
+  form; Atlantia's is flat, and the same places on the page are used.
