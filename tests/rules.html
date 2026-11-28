@@ -103,7 +103,8 @@ const CASES = [
   ['no', P('azure'), [ordinaryGroup('chief', 'or', { voided: true })], {}, 'A3C: "Peripheral ordinaries may not be voided or fimbriated"'],
   ['yes', P('azure'), [ordinaryGroup('bend', 'or', { cotised: true })], {}, 'a bend cotised (165 blazons in the O&A)'],
   ['yes', P('azure'), [ordinaryGroup('bend', 'or', { cotised: true, charged: thing('mullet', 'gules', 3) })], {}, 'on a bend cotised three mullets'],
-  ['house', P('azure'), [ordinaryGroup('cross', 'or', { cotised: true })], {}, 'a cross cotised: registered 26 times, but the tools cannot draw it yet'],
+  ['yes', P('azure'), [ordinaryGroup('cross', 'or', { cotised: true })], {}, 'a cross cotised: registered 26 times'],
+  ['yes', P('ermine'), [ordinaryGroup('saltire', 'gules', { cotised: true })], {}, 'a saltire cotised: registered (Ermine, a saltire cotised gules)'],
   ['house', P('azure'), [ordinaryGroup('bend', 'or', { cotised: true }), thing('mullet', 'argent', 2, { role: 'secondary', place: 'around' })], {}, 'a bend cotised between two mullets: three groups on the field, held back'],
   // Charges in bend beside a canton (the maintainer, 28 November 2026)
   ['house', P('azure'), [thing('wing', 'or', 2, { role: 'primary', arranged: 'bend' }), ordinaryGroup('canton', 'argent')], {}, 'in bend two wings and a canton: the canton stands where the line starts (the maintainer)'],

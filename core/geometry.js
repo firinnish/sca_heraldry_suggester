@@ -635,6 +635,7 @@ export function ordinaryShapes(ordinary, division = null, frame = null, width = 
   // redrawing each stripe's edges with the line: the stripes are too narrow
   // and too close for that, and ran into the ordinary. See ROADMAP.md.)
   if (how === 'cotised' && STRIPS[ordinary]) return intoFrame(cotisedShapes(ordinary, division, width), frame);
+  if (how === 'cotised' && OUTLINES[ordinary]) return intoFrame(cotisedOutlineShapes(ordinary, width), frame);
   // A canton beside a chief hangs from the chief's lower edge, as square as
   // ever (the maintainer, 28 November 2026: "The top edge of the canton
   // should line up perfectly with the bottom of the chief"). Squeezed into
@@ -672,11 +673,15 @@ const OUTLINES = {
             [C - p, C + h - p], [C - F - h, C - F], [C - F, C - h - F]]; },
 };
 function voidedShape(ordinary, width) {
-  // (The cut is made at a corner that lies off the shield, where its line is
-  // never seen: the first of a cross's, the second of a saltire's or pall's.)
+  return ringShape(ordinary, width, width * VOID_SHARE);
+}
+// The band between the ordinary's outline at two widths, as ONE polygon.
+// (The cut is made at a corner that lies off the shield, where its line is
+// never seen: the first of a cross's, the second of a saltire's or pall's.)
+function ringShape(ordinary, outerWidth, innerWidth) {
   const from = ordinary === 'cross' ? 0 : 1;
   const turn = list => [...list.slice(from), ...list.slice(0, from)];
-  const outer = turn(OUTLINES[ordinary](width)), inner = turn(OUTLINES[ordinary](width * VOID_SHARE));
+  const outer = turn(OUTLINES[ordinary](outerWidth)), inner = turn(OUTLINES[ordinary](innerWidth));
   return [...outer, outer[0], inner[0], ...inner.slice(1).reverse(), inner[0]];
 }
 // COTISED (catalog.js, COTISABLE): the ordinary drawn narrower, and a narrow
@@ -698,6 +703,13 @@ function cotisedShapes(ordinary, division, width) {
   const [half, strip] = STRIPS[ordinary](division);
   const h = half * width * COTISED.main, near = h + half * width * COTISED.gap, far = near + half * width * COTISED.stripe;
   return [strip(-h, h), strip(-far, -near), strip(near, far)];
+}
+// A cross, saltire or pall cotised: the ordinary drawn narrower, and the
+// cotise as a narrow band following its outline all the way round, turning
+// the corners where the arms meet, as cotises on these are drawn.
+function cotisedOutlineShapes(ordinary, width) {
+  const main = width * COTISED.main, near = main + width * COTISED.gap, far = near + width * COTISED.stripe;
+  return [OUTLINES[ordinary](main), ringShape(ordinary, far, near)];
 }
 
 // The inner edge of a bordure drawn with a complex line: the outline of the

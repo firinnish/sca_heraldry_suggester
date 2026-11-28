@@ -417,6 +417,12 @@ export const COTISABLE = {
   pale: { word: 'pale', blazon: 'endorsed' }, fess: { word: 'fess', blazon: 'cotised' },
   bend: { word: 'bend', blazon: 'cotised' }, bendSinister: { word: 'bend sinister', blazon: 'cotised' },
   chevron: { word: 'chevron', blazon: 'cotised' }, chevronInverted: { word: 'chevron inverted', blazon: 'cotised' },
+  // (The maintainer, 28 November 2026: "why won't it let me cotise a
+  // saltire? This should be allowed". Indexed the same way: "Ermine, a
+  // saltire cotised gules" has COTISES:1:gules:pl:saltire:second, "Ermine, a
+  // cross cotised purpure" COTISES:1:cross:pl:purpure:second.)
+  saltire: { word: 'saltire', blazon: 'cotised' }, cross: { word: 'cross', blazon: 'cotised' },
+  pall: { word: 'pall', blazon: 'cotised' },
 };
 
 // ---- Arrangements ----------------------------------------------------------
