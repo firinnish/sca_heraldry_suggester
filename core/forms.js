@@ -52,7 +52,19 @@ export const KINGDOMS = [
     instructions: 'https://midrealm.org/herald/escutcheon/' },
   { id: 'west', name: 'West', fillable: true,
     instructions: 'https://heralds.westkingdom.org/Register.htm' },
-];
+  { id: 'artemisia', name: 'Artemisia', fillable: true,
+    instructions: 'https://www.artemisia.sca.org/heraldry/submitterinstructions' },
+  { id: 'avacal', name: 'Avacal', fillable: true,
+    instructions: 'https://heraldry.avacal.org/submissions.html' },
+  { id: 'meridies', name: 'Meridies', fillable: true,
+    instructions: 'https://meridies.org/home/royaltyandofficers/herald/' },
+  { id: 'northshield', name: 'Northshield', fillable: true,
+    instructions: 'https://northshield.org/how-to-submit-names-and-devices/' },
+  { id: 'outlands', name: 'Outlands', fillable: true,
+    instructions: 'https://rampart.outlandsheralds.org/' },
+  { id: 'trimaris', name: 'Trimaris', fillable: true,
+    instructions: 'https://trimaris.org/greater-kingdom-officers-of-trimaris/office-of-the-triskele-herald/submissions/' },
+].sort((a, b) => a.name.localeCompare(b.name));
 
 const PDF_LIB = 'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js';
 const FORMS_URL = new URL('../kingdom_forms/', import.meta.url);

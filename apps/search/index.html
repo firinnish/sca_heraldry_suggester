@@ -2200,7 +2200,8 @@ function renderCurrent() {
     (problems.length || augmented ? `<ul class="problems">${problems.map(p =>
       `<li>${esc(ruleText(p))}${p.sena ? ` (SENA ${esc(p.sena)})` : ''}</li>`).join('')}` +
       `${augmented ? `<li>${esc(TEXT.augmentation)}</li>` : ''}</ul>` : '') +
-    (patterns.length ? `<a class="search-link" href="${esc(complexSearchURL(patterns))}" target="_blank" rel="noopener">${esc(TEXT.searchLink)}</a>` : '') +
+    // (Always shown, the maintainer asked: with nothing chosen yet it opens the blank form.)
+    `<a class="search-link" href="${esc(complexSearchURL(patterns))}" target="_blank" rel="noopener">${esc(TEXT.searchLink)}</a>` +
     (needs && patterns.length ? `<p class="why-line" style="text-align:center">${esc(TEXT.searchNeeds)}</p>` : '') +
     `<div class="save-row"><button class="plain-btn" type="button" data-save="colour">${esc(TEXT.savePng)}</button>` +
     `<button class="plain-btn" type="button" data-save="outlines">${esc(TEXT.saveOutlines)}</button></div>` +

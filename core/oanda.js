@@ -367,6 +367,8 @@ export function complexSearchURL(patterns, { limit = 500 } = {}) {
   if (patterns.length > MAX_PATTERNS) {
     throw new Error(`The Complex Search Form only takes ${MAX_PATTERNS} patterns`);
   }
+  // Nothing to search for yet: the blank form, ready to fill in by hand.
+  if (!patterns.length) return FORM_URL;
   const params = new URLSearchParams();
   for (let i = 1; i <= MAX_PATTERNS; i++) {
     params.set(`w${i}`, '1');
