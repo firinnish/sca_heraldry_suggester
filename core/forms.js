@@ -145,11 +145,15 @@ async function oneCopy(L, kingdom, png, blazonText, suffix) {
     // (The "Emblazon" image button over the escutcheon has no appearance of its
     // own, so it does not hide the picture drawn under it; it is left in
     // place, and pdf-lib cannot remove it anyway.)
-    try {
-      const field = form.getTextField('Blazon');
-      field.setFontSize(11);
+    let field = null;
+    try { field = form.getTextField('Blazon'); } catch (e) { /* not on this form */ }
+    if (field) {
+      // The forms' Blazon field names no font, so its size cannot simply be
+      // set (and left alone, the text is drawn huge): name one, as the name
+      // form filler does. If even that fails the blazon still goes in.
+      try { field.acroField.setDefaultAppearance('/Helv 11 Tf 0 g'); } catch (e) { /* keep the form's own */ }
       field.setText(blazonText);
-    } catch (e) { /* not on this form */ }
+    }
     form.updateFieldAppearances();
     // A second copy's fields get their own names, or a PDF reader would
     // treat the two copies' fields as one.
