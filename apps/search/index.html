@@ -2234,7 +2234,7 @@ function renderSuggestions() {
   const key = `${SEED}|suggest|${anyOf}|${state.epoch}|${library.pictures.length}|${JSON.stringify(c)}`;
   const wanted = SUGGESTION_COUNT + state.pinned.length;
   const make = () => {
-    if (!anyOf) return randomShields(c, key, library, wanted);
+    if (!anyOf) return variedSuggestions(c, key, picks, wanted);
     const some = [];
     for (let bits = 1; bits < (1 << picks.length); bits++) some.push(picks.filter((x, i) => bits & (1 << i)));
     some.sort((a, b) => a.length - b.length);
@@ -2281,6 +2281,105 @@ function renderSuggestions() {
     `<button class="plain-btn" type="button" data-reroll>↻ ${esc(TEXT.reroll)}</button>` +
     (note ? `<span class="note" style="margin:0">${esc(note)}</span>` : '') + `</div>` +
     `<div class="suggestion-row">${shown.map(suggestion).join('')}</div>`;
+}
+
+// A row of suggestions with A MIX OF COMPLEXITY (the maintainer, 28 November
+// 2026). Some places in the row are filled to order, the rest at random:
+//   * unless "no charge" was chosen, at most two have nothing on the field,
+//     and never one as plain as "Per bend azure and Or" ("far too likely to
+//     be conflicted"): a bare field needs a complex line or a part divided again;
+//   * with no charge picked: two or three ordinaries or simple geometric
+//     charges, two or three people or animals, two or three plants or
+//     objects, and no more than five designs with several kinds of charge;
+//   * where the number is open: at least three with the charge alone, three
+//     with three of it, and three with an ordinary. A long thin charge goes
+//     ON a bend and a wide one on a fess ("lion passant on a fess looks much
+//     better than lion passant on a pale"); three compact ones are sometimes
+//     set one and two, where they can be large.
+// A design can count towards several of these at once.
+function variedSuggestions(c, key, picks, wanted) {
+  if (state.noCharge) return randomShields(c, key, library, wanted);
+  const rng = randomFrom(key + '|mix'), from = list => list[Math.floor(rng() * list.length)];
+  const found = [], seen = new Set();
+  let bare = 0, mixed = 0;
+  const kinds = s => new Set(allGroups(s.groups).map(g => g.kind + ':' + (g.ordinary || g.charge))).size;
+  const dull = s => !(s.field.type === 'divided' && ((s.field.line && s.field.line !== 'plain') || isNested(s.field)));
+  const take = s => {
+    const text = s && blazon(s.field, s.groups);
+    if (!s || seen.has(text)) return false;
+    if (!s.groups.length && (bare >= 2 || dull(s))) return false;
+    if (!picks.length && kinds(s) > 1 && mixed >= 5) return false;
+    seen.add(text); found.push(s);
+    if (!s.groups.length) bare++;
+    if (kinds(s) > 1) mixed++;
+    return true;
+  };
+  const tryFor = (cc, tag, ok = () => true) => {
+    for (let i = 0; i < 5 && found.length < wanted; i++) {
+      const s = randomShield(cc, `${key}|${tag}|${i}`, library);
+      if (s && ok(s) && take(s)) return true;
+    }
+    return false;
+  };
+  const ordinaries = Object.keys(ORDINARIES), central = ordinaries.filter(id => !ORDINARIES[id].peripheral);
+  const ordinary = id => ({ kind: 'ordinary', id, file: null });
+  // A charge with an ordinary: ON a bend if it is long and thin, on a fess
+  // if it is wide, otherwise with any ordinary, any way the rules allow.
+  const withOrdinary = (items, at) => {
+    const choice = items[at].charge, shape = choice.file ? (getPicture(choice.file) || {}).aspect : null;
+    // (`shape` is width over height: a sword stands tall, a lion passant lies wide)
+    const host = !shape ? null : shape >= COMPACT ? 'fess' : 1 / shape >= LONG_AND_THIN ? 'bend' : null;
+    const others = items.map((x, k) => (k === at ? { ...x, number: null } : x));
+    if (host && items.length === 1) return { ...c, extras: false, items: [...others, { charge: ordinary(host), number: null, tincture: null }], arrangement: [{ as: 'on', on: 1 }, { as: 'primary' }] };
+    return { ...c, extras: false, items: [...others, { charge: ordinary(from(ordinaries)), number: null, tincture: null }], arrangement: null };
+  };
+  const three = (item, choice) => {
+    const shape = choice.file ? (getPicture(choice.file) || {}).aspect : null;
+    const compact = shape && Math.max(shape, 1 / shape) < COMPACT;
+    return { ...item, charge: choice, number: 3, ...(compact && !item.arranged && rng() < 0.5 ? { arranged: 'oneAndTwo' } : {}) };
+  };
+
+  const open = Array.isArray(c.items) ? c.items : [];
+  if (!picks.length && open.length <= 1) {
+    // Nothing picked. (What the first card says about colour is kept.)
+    const first = { number: null, tincture: null, ...(open[0] || {}) };
+    // Up to two bare fields: one with a complex line, one with a part divided again.
+    if (!c.field && !c.template) {
+      tryFor({ ...c, extras: false, items: 'none', line: from(Object.keys(LINES)) }, 'bare line', s => !dull(s));
+      const trio = [...new Set([...(c.fieldHas || []), ...shuffled(rng, offered().filter(t => PLAIN_ONES.includes(t)))])].slice(0, 3);
+      if (trio.length === 3) tryFor({ ...c, extras: false, items: 'none', fieldHas: trio }, 'bare nested', s => !dull(s));
+    } else tryFor({ ...c, extras: false, items: 'none' }, 'bare', s => !dull(s));
+    const kindOf = p => splitList(p.charge.type).map(t => topType(t).toLowerCase());
+    const pictures = library.pictures.filter(p => p.charge && getPicture(p.file));
+    const pools = {
+      simple: pictures.filter(p => SIMPLE_CHARGES.includes(p.charge_id)),
+      living: pictures.filter(p => kindOf(p).some(t => t === 'human' || t === 'animal')),
+      things: pictures.filter(p => !SIMPLE_CHARGES.includes(p.charge_id) && kindOf(p).some(t => t === 'plant' || t.includes('object'))),
+    };
+    const choiceOf = p => ({ kind: 'charge', id: p.charge_id, file: p.file });
+    for (const [name, pool] of Object.entries(pools)) {
+      if (!pool.length) continue;
+      const one = choiceOf(from(pool)), more = choiceOf(from(pool)), third = choiceOf(from(pool));
+      // (an ordinary on its own stands for the first of the simple ones)
+      tryFor({ ...c, extras: false, items: [name === 'simple' ? { ...first, charge: ordinary(from(central)), number: null } : { ...first, charge: one, number: first.number || 1 }], arrangement: null }, name + ' one');
+      tryFor({ ...c, extras: false, items: [first.number ? { ...first, charge: more } : three(first, more)], arrangement: null }, name + ' three');
+      tryFor(name === 'simple' ? { ...c, extras: false, items: [{ ...first, charge: third, number: first.number || 1 }], arrangement: null }
+        : withOrdinary([{ ...first, charge: third }], 0), name + ' ordinary');
+    }
+  } else if (picks.length === 1 && open.length === 1 && picks[0].charge.kind === 'charge' && !picks[0].number) {
+    // One charge picked and how many left open: alone, three of it, and with an ordinary.
+    const item = picks[0];
+    for (let k = 0; k < 3; k++) {
+      tryFor({ ...c, extras: false, items: [{ ...item, number: 1 }] }, 'alone' + k);
+      tryFor({ ...c, extras: false, items: [k ? three(item, item.charge) : { ...item, number: 3 }] }, 'three' + k);
+      if (state.mode !== 'only') tryFor(k ? { ...withOrdinary([item], 0), arrangement: null, items: [{ ...item, number: null }, { charge: ordinary(from(ordinaries)), number: null, tincture: null }] } : withOrdinary([item], 0), 'ordinary' + k);
+    }
+  }
+  // The rest at random (with five mixed designs already, of one kind of charge).
+  for (let i = 0; i < wanted * 6 && found.length < wanted; i++) {
+    take(randomShield(!picks.length && mixed >= 5 ? { ...c, extras: false } : c, `${key}|${i}`, library));
+  }
+  return shuffled(rng, found);
 }
 
 // Why only a few suggestions can be made: the most useful thing to change.

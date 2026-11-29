@@ -460,6 +460,19 @@ Read README.md for the layout and ROADMAP.md for what is built and what is next.
 - The search box for charges also looks in `plain_name` and `synonyms`
   (charges.csv): every boat answers to "boat" and "ship".
 - The button over the suggestions is "Randomise" (their word).
+- SUGGESTIONS COME IN A MIX OF COMPLEXITY (the maintainer, 28 November 2026;
+  `variedSuggestions` in the page, which fills some places in the row to
+  order and the rest at random). Unless "no charge" is chosen: at most two
+  bare fields, never one as plain as "Per bend azure and Or" (it needs a
+  complex line or a part divided again: "far too likely to be conflicted").
+  With no charge picked: two or three ordinaries or simple geometric
+  charges, two or three people or animals, two or three plants or objects,
+  at most five designs with several kinds of charge. With the number open:
+  three alone, three of three, three with an ordinary. A long thin charge
+  goes on a bend, a wide one on a fess; compact ones are sometimes "one and
+  two". Charges strewn at random are rare and only over one plain colour
+  (a plain field, or one half of a two-part one: `guessGroups` in
+  `generate.js`).
 - Nothing waits for an earlier answer. Unanswered things are filled at random
   in option pictures and suggestions, within the rules. Random pictures are
   seeded from what they depend on, so they only change when that changes.
