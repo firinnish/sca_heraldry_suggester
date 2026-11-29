@@ -112,6 +112,10 @@ export function loadPicture(key, href = hrefOf(key)) {
   if (!loading.has(key)) {
     loading.set(key, new Promise((resolve, reject) => {
       const img = new Image();
+      // (Asked for in shared mode, so that its shape can still be measured when
+      // another site uses this code: the Heraldry Submissions Tools page on
+      // forannan.com. GitHub Pages allows it; on this site it changes nothing.)
+      img.crossOrigin = 'anonymous';
       img.onload = () => {
         const info = { href, ...measure(img) };
         pictures.set(key, info);

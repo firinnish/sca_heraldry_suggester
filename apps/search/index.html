@@ -390,6 +390,7 @@ const TEXT = {
   creditPage: charge => `${charge} (see its page)`,                     // DRAFT (a picture whose artist is not recorded: the name links to its page at heraldicart.org)
   // Under the shield: who drew the pictures in it.
   credits: 'Artist credits:',
+  saveAndAddName: 'Save & add name form',
   // "Submit this design" (the last section): each kingdom's form and instructions.
   submitHeading: 'Submit this design',
   submitHelp: "Each kingdom has its own process for submission. Please consult a human herald before submitting; your herald will need to check that your device is free of conflict and follows all the rules in SENA. Clicking 'generate form' will input the image and blazon you've created into the correct submission form for your kingdom - you'll still need to fill in the rest of the information yourself.",
@@ -2205,6 +2206,7 @@ function renderCurrent() {
     (needs && patterns.length ? `<p class="why-line" style="text-align:center">${esc(TEXT.searchNeeds)}</p>` : '') +
     `<div class="save-row"><button class="plain-btn" type="button" data-save="colour">${esc(TEXT.savePng)}</button>` +
     `<button class="plain-btn" type="button" data-save="outlines">${esc(TEXT.saveOutlines)}</button></div>` +
+    `<div class="save-row"><button class="plain-btn" type="button" data-walkthrough>${esc(TEXT.saveAndAddName)}</button></div>` +
     `<p class="note" id="saveNote" role="status" hidden></p>` + creditsLine(shield.groups) +
     (noTinctures ? `<p class="note">${esc(TEXT.tincturesNotIndexed)}</p>` : '') +
     (patterns.length ? `<details><summary>${esc(TEXT.patternsSummary)}</summary><code>${esc(patterns.join('\n'))}</code></details>` : '');
@@ -2316,6 +2318,21 @@ function renderSubmitPanel() {
       `<td>${k.form === false ? '' : `<button class="plain-btn" type="button" data-form="${k.id}">${esc(TEXT.generateForm)}</button>`}</td>` +
       `<td><a href="${esc(k.instructions)}" target="_blank" rel="noopener">${esc(TEXT.submitInstructions)}</a></td></tr>`).join('')}</table>` +
     `<p class="note" id="formNote" role="status" hidden></p>`;
+}
+
+// "Save & add name form": take this design to the Heraldry Submissions Tools
+// walkthrough on forannan.com, which fills in the name form and the device
+// form together. The design travels in the link (the two pages are different
+// sites, so they cannot share what a browser stores), as base64url-encoded
+// JSON: { v: 1, field, groups }. That page draws it with this site's own code.
+const WALKTHROUGH = 'https://forannan.com/submissions/';
+function toWalkthrough() {
+  const shield = shownShield();
+  const bytes = new TextEncoder().encode(JSON.stringify({ v: 1, field: shield.field, groups: shield.groups }));
+  let binary = '';
+  bytes.forEach(b => { binary += String.fromCharCode(b); });
+  const text = btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  location.href = `${WALKTHROUGH}#design=${text}`;
 }
 
 // The kingdom's form with this design in it, saved as a PDF.
@@ -2454,6 +2471,7 @@ document.addEventListener('click', e => {
   let refocus = null, assume = false, assumeCharge = false;
   if (d.save) { savePicture(d.save === 'outlines'); return; }
   if (d.form) { generateForm(d.form); return; }
+  if ('walkthrough' in d) { toWalkthrough(); return; }
   if (d.makeSuggestion) {
     // "make suggestion": the whole design under that button joins the suggestions, pinned.
     const design = pins.get(d.makeSuggestion);
