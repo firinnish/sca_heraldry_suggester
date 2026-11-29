@@ -303,7 +303,7 @@ function waysFor(flat, chosen) {
 // The charges for one guess: { flat, arrangement } (a list of groups and how
 // they go together, see arrange.js), with `flat` empty for nothing on the
 // shield; or null if this guess came to nothing.
-function guessGroups(c, rng, library) {
+function guessGroups(c, rng, library, field = null) {
   let items = wanted(c);
   if (items === 'none') return { flat: [], arrangement: [] };
   if (!items) {
@@ -375,6 +375,17 @@ function guessGroups(c, rng, library) {
     // (Where no number has a default arrangement, one is still guessed, so
     // that the rules can say the arrangement cannot be drawn.)
     g.number = fixed || (choices.length ? weighted(rng, choices) : 1);
+    // Charges strewn at random are rare, and only ever over ONE plain
+    // colour (the maintainer, 28 November 2026: "no semy over checky or
+    // lozengy, no semy over an entire field if the field is divided; only
+    // show semy over half of a per-pale, per-bend, per-fess or per-chevron
+    // field, or all of an undivided/plain field"). Asked for, they go
+    // wherever they were asked to.
+    if (!fixed && g.number === SEMY && field && field.type === 'divided') {
+      const halves = familyOf(field.division) === 'two' && field.parts.every(p => p.type === 'plain');
+      if (halves) g.part = Math.floor(rng() * 2);
+      else g.number = weighted(rng, choices.filter(x => x[0] !== SEMY).concat([[1, 0.001]]));
+    }
     // (strewn over one part of a divided background, if that was asked for)
     if (g.number === SEMY && Number.isInteger(items[i].part)) g.part = items[i].part;
   }
@@ -411,7 +422,7 @@ const ON_FIELD_AROUND = new Set(['around', 'chief', 'base']);
 function guessParts(c, rng, library) {
   const field = guessField(c, rng);
   if (!field) return null;
-  const charges = guessGroups(c, rng, library);
+  const charges = guessGroups(c, rng, library, field);
   return charges && { field, ...charges };
 }
 
