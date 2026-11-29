@@ -698,5 +698,6 @@ Read README.md for the layout and ROADMAP.md for what is built and what is next.
   shape (ROADMAP.md, items 17 and 18).
 - Kingdoms so far (November 2026): An Tir, Atenveldt, Atlantia, Caid,
   Calontir, Drachenwald, Ealdormere, the East, Lochac, Midrealm, the West, all
-  on Laurel's standard form; Ansteorra with its instructions only (its PDF is
-  locked against changes). Forms must be named `<kingdom>_device_form.pdf`.
+  on Laurel's standard form, and Ansteorra (its published PDF is encrypted
+  with an empty password, which pdf-lib cannot open: the copy here was saved
+  without it, and has no fields). Forms must be named `<kingdom>_device_form.pdf`.

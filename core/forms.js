@@ -27,9 +27,10 @@
 export const KINGDOMS = [
   { id: 'antir', name: 'An Tir', fillable: true,
     instructions: 'https://antirheralds.org/registration/#submission' },
-  // (Ansteorra's device form is password-protected against changes, which
-  // pdf-lib cannot open: the maintainer to find an editable copy.)
-  { id: 'ansteorra', name: 'Ansteorra', form: false,
+  // (Ansteorra's form as published is encrypted with an empty password,
+  // which pdf-lib cannot open; the copy here is the same form saved without
+  // it. It has no fields: the picture and blazon are drawn onto the page.)
+  { id: 'ansteorra', name: 'Ansteorra', fillable: false,
     instructions: 'https://ansteorra.org/heraldry/submissions/' },
   { id: 'atenveldt', name: 'Atenveldt', fillable: true,
     instructions: 'https://wiki.atenveldt.org/index.php?title=Heraldry:Submission_Instructions' },
@@ -43,7 +44,7 @@ export const KINGDOMS = [
     instructions: 'https://drachenwald.sca.org/offices/herald/submittingnamesheraldry/#submission-forms' },
   { id: 'ealdormere', name: 'Ealdormere', fillable: true,
     instructions: 'https://ealdormere.ca/college-of-heralds/home/submitting-heraldry/' },
-  { id: 'east', name: 'East Kingdom', fillable: true,
+  { id: 'east', name: 'East', fillable: true,
     instructions: 'https://bth.eastkingdom.org/index.php/how/' },
   { id: 'lochac', name: 'Lochac', fillable: true,
     instructions: 'https://herald.lochac.sca.org/submissions/' },
