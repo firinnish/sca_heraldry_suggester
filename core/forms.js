@@ -22,17 +22,31 @@
 // pages: the form coloured in, then the form again in outline. Every other
 // field is left for the submitter to fill in, in any PDF reader.
 
+// `form: false`: no form the tools can fill in yet (the kingdom's PDF is
+// locked against changes), so only the instructions are offered.
 export const KINGDOMS = [
   { id: 'antir', name: 'An Tir', fillable: true,
     instructions: 'https://antirheralds.org/registration/#submission' },
+  // (Ansteorra's device form is password-protected against changes, which
+  // pdf-lib cannot open: the maintainer to find an editable copy.)
+  { id: 'ansteorra', name: 'Ansteorra', form: false,
+    instructions: 'https://ansteorra.org/heraldry/submissions/' },
   { id: 'atenveldt', name: 'Atenveldt', fillable: true,
     instructions: 'https://wiki.atenveldt.org/index.php?title=Heraldry:Submission_Instructions' },
   { id: 'atlantia', name: 'Atlantia', fillable: true,
     instructions: 'https://herald.atlantia.sca.org/submissions.php' },
   { id: 'caid', name: 'Caid', fillable: true,
     instructions: 'https://heralds.sca-caid.org/submissions/heraldic-submission-process/' },
+  { id: 'calontir', name: 'Calontir', fillable: true,
+    instructions: 'https://www.calontir.org/heralds/submissions/' },
   { id: 'drachenwald', name: 'Drachenwald', fillable: true,
     instructions: 'https://drachenwald.sca.org/offices/herald/submittingnamesheraldry/#submission-forms' },
+  { id: 'ealdormere', name: 'Ealdormere', fillable: true,
+    instructions: 'https://ealdormere.ca/college-of-heralds/home/submitting-heraldry/' },
+  { id: 'east', name: 'East Kingdom', fillable: true,
+    instructions: 'https://bth.eastkingdom.org/index.php/how/' },
+  { id: 'lochac', name: 'Lochac', fillable: true,
+    instructions: 'https://herald.lochac.sca.org/submissions/' },
   { id: 'midrealm', name: 'Midrealm', fillable: true,
     instructions: 'https://midrealm.org/herald/escutcheon/' },
   { id: 'west', name: 'West', fillable: true,
@@ -44,7 +58,7 @@ const FORMS_URL = new URL('../kingdom_forms/', import.meta.url);
 
 // THE PRINTED ESCUTCHEON, in PDF points from the bottom left. Read from the
 // forms' own drawing instructions (not measured off a picture), November
-// 2026; the same on all seven kingdoms' forms. It is drawn as a line 2 points
+// 2026; the same on all the kingdoms' forms (checked for each one). It is drawn as a line 2 points
 // wide; these are the middle of that line: its left and right sides, its top
 // edge and its point. (Its curves are those of our shield to within a
 // fraction of a point: both come from Traceable Heraldic Art's form.)

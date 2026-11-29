@@ -697,4 +697,6 @@ Read README.md for the layout and ROADMAP.md for what is built and what is next.
 - Device forms only: badges wait until they can be drawn off the shield
   shape (ROADMAP.md, items 17 and 18).
 - Kingdoms so far (November 2026): An Tir, Atenveldt, Atlantia, Caid,
-  Drachenwald, Midrealm, the West, all on Laurel's standard form.
+  Calontir, Drachenwald, Ealdormere, the East, Lochac, Midrealm, the West, all
+  on Laurel's standard form; Ansteorra with its instructions only (its PDF is
+  locked against changes). Forms must be named `<kingdom>_device_form.pdf`.

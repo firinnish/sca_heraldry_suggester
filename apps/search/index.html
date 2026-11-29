@@ -2312,7 +2312,7 @@ function render() {
 function renderSubmitPanel() {
   $('submitPanel').innerHTML = `<h2>${esc(TEXT.submitHeading)}</h2><p class="help">${esc(TEXT.submitHelp)}</p>` +
     `<table class="kingdoms">${KINGDOMS.map(k => `<tr><th>${esc(k.name)}</th>` +
-      `<td><button class="plain-btn" type="button" data-form="${k.id}">${esc(TEXT.generateForm)}</button></td>` +
+      `<td>${k.form === false ? '' : `<button class="plain-btn" type="button" data-form="${k.id}">${esc(TEXT.generateForm)}</button>`}</td>` +
       `<td><a href="${esc(k.instructions)}" target="_blank" rel="noopener">${esc(TEXT.submitInstructions)}</a></td></tr>`).join('')}</table>` +
     `<p class="note" id="formNote" role="status" hidden></p>`;
 }
