@@ -2407,6 +2407,44 @@ function render() {
   window.renderTimes = times;
   addCollapseButtons();
   fillLater();
+  keepDesign();
+}
+
+// ---- The design so far is kept in this browser -------------------------------
+// After every change, so that a reload (or closing the tab by mistake) does
+// not lose it: every answer to the questions, the pinned suggestions, the
+// "I'm a herald" tick and which sections are collapsed. Not kept: what the
+// lists are showing or filtered by, and the suggestions themselves.
+// ("clear all" clears the answers, and so what is kept, as before.)
+const DESIGN_KEY = 'shieldpainterDesign';
+const KEPT = ['herald', 'shieldColours', 'field', 'fieldColours', 'fieldUnspecified', 'items', 'noCharge',
+  'arrangement', 'arrangementUnspecified', 'mode', 'extraTinctures', 'maker', 'pinned'];
+function keepDesign() {
+  try {
+    const kept = { v: 1, collapsed: [...state.collapsed] };
+    KEPT.forEach(key => { kept[key] = state[key]; });
+    localStorage.setItem(DESIGN_KEY, JSON.stringify(kept));
+  } catch (e) { /* private window, or storage full: just not kept */ }
+}
+// Put the kept design back (before the page is first drawn). Returns the
+// charge pictures it uses, to be fetched (else they are drawn as blobs).
+function restoreDesign() {
+  let kept = null;
+  try { kept = JSON.parse(localStorage.getItem(DESIGN_KEY)); } catch (e) { return []; }
+  if (!kept || kept.v !== 1) return [];
+  KEPT.forEach(key => { if (key in kept) state[key] = kept[key]; });
+  if (!Array.isArray(state.items) || !state.items.length) state.items = [{ choice: null, number: null, tincture: null }];
+  state.collapsed = new Set(kept.collapsed || []);
+  const files = new Set();
+  const collect = x => {
+    if (Array.isArray(x)) x.forEach(collect);
+    else if (x && typeof x === 'object') {
+      for (const key of ['file', 'art']) if (typeof x[key] === 'string' && x[key]) files.add(x[key]);
+      Object.values(x).forEach(collect);
+    }
+  };
+  collect([state.items, state.pinned, state.arrangement]);
+  return [...files];
 }
 
 // ---- "Submit this design": each kingdom's form and its instructions ----------------
@@ -2989,7 +3027,9 @@ $('aiBox').addEventListener('click', e => {      // a click outside the box shut
   const box = $('aiBox'), r = box.getBoundingClientRect();
   if (e.target === box && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) box.close();
 });
+const keptPictures = restoreDesign();
 render();
+if (keptPictures.length) Promise.all(keptPictures.map(file => loadPicture(file).catch(() => null))).then(() => render());
 
 // The charge library loads in the background; the page works before it arrives
 // (ordinaries need no pictures) and fills in the rest when it does.
