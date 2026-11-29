@@ -696,9 +696,9 @@ Read README.md for the layout and ROADMAP.md for what is built and what is next.
   wide as the printed one (2 points). Check any new kingdom's form the same way.
 - Device forms only: badges wait until they can be drawn off the shield
   shape (ROADMAP.md, items 17 and 18).
-- Kingdoms so far (November 2026): An Tir, Artemisia, Atenveldt, Atlantia,
+- Kingdoms so far (November 2026): Æthelmearc, An Tir, Artemisia, Atenveldt, Atlantia,
   Avacal, Caid, Calontir, Drachenwald, Ealdormere, the East, Lochac, Meridies,
-  Midrealm, Northshield, the Outlands, Trimaris, the West, all on Laurel's
+  Midrealm, Northshield, the Outlands, Trimaris, the West, Gleann Abhann, all on Laurel's
   standard form, and Ansteorra (its published PDF is encrypted
   with an empty password, which pdf-lib cannot open: the copy here was saved
   without it, and has no fields). Forms must be named `<kingdom>_device_form.pdf`.

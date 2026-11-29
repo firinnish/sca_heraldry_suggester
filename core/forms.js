@@ -64,6 +64,10 @@ export const KINGDOMS = [
     instructions: 'https://rampart.outlandsheralds.org/' },
   { id: 'trimaris', name: 'Trimaris', fillable: true,
     instructions: 'https://trimaris.org/greater-kingdom-officers-of-trimaris/office-of-the-triskele-herald/submissions/' },
+  { id: 'aethelmearc', name: 'Æthelmearc', fillable: true,
+    instructions: 'https://heraldry.aethelmearc.org/submissions/forms.html' },
+  { id: 'gleannabhann', name: 'Gleann Abhann', fillable: true,
+    instructions: 'https://gleannabhann.net/heraldic-submissions/' },
 ].sort((a, b) => a.name.localeCompare(b.name));
 
 const PDF_LIB = 'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js';
