@@ -2324,11 +2324,13 @@ function renderSubmitPanel() {
 // walkthrough on forannan.com, which fills in the name form and the device
 // form together. The design travels in the link (the two pages are different
 // sites, so they cannot share what a browser stores), as base64url-encoded
-// JSON: { v: 1, field, groups }. That page draws it with this site's own code.
+// JSON: { v: 1, field, groups, palette }. That page draws it with this site's
+// own code, in the palette chosen here.
 const WALKTHROUGH = 'https://forannan.com/submissions/';
 function toWalkthrough() {
   const shield = shownShield();
-  const bytes = new TextEncoder().encode(JSON.stringify({ v: 1, field: shield.field, groups: shield.groups }));
+  // (with the palette chosen here, so the walkthrough draws in the same colours)
+  const bytes = new TextEncoder().encode(JSON.stringify({ v: 1, field: shield.field, groups: shield.groups, palette: state.palette }));
   let binary = '';
   bytes.forEach(b => { binary += String.fromCharCode(b); });
   const text = btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
