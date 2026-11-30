@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xl="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" version="1.1" viewBox="37 62 162 310" width="162" height="310">
+  <defs>
+    <clipPath id="artboard_clip_path">
+      <path d="M 37 62 L 199 62 L 199 372 L 37 372 Z"/>
+    </clipPath>
+  </defs>
+  <g id="Ermine_Spot_(2)" stroke-opacity="1" stroke="none" stroke-dasharray="none" fill="none" fill-opacity="1">
+    <title>Ermine Spot (2)</title>
+    <g id="Ermine_Spot_(2)_Layer_2" clip-path="url(#artboard_clip_path)">
+      <title>Layer 2</title>
+      <g id="Group_153">
+        <g id="Group_155">
+          <g id="Graphic_158">
+            <circle cx="118.18" cy="92.46" r="29.46" fill="#ffffff"/>
+            <circle cx="118.18" cy="92.46" r="29.46" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+          </g>
+          <g id="Graphic_157">
+            <circle cx="161.03" cy="145.01" r="29.46" fill="#ffffff"/>
+            <circle cx="161.03" cy="145.01" r="29.46" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+          </g>
+          <g id="Graphic_156">
+            <circle cx="75.32" cy="145.01" r="29.46" fill="#ffffff"/>
+            <circle cx="75.32" cy="145.01" r="29.46" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+          </g>
+        </g>
+        <g id="Graphic_154">
+          <path d="M 124.9 134.9 C 124.9 134.9 123.37 132.01 118.63 132.01 C 113.9 132.01 111.51 134.9 111.51 134.9 C 111.51 134.9 105.58 188.27 91.39 236.66 C 77.2 285.05 40.5 367.91 40.5 367.91 L 87.46 325.05 L 118.18 367.91 L 149.07 325.05 L 195.86 367.91 C 195.86 367.91 160.29 290.4 145.02 236.55 C 129.75 182.7 124.9 134.9 124.9 134.9 Z" fill="#ffffff"/>
+          <path d="M 124.9 134.9 C 124.9 134.9 123.37 132.01 118.63 132.01 C 113.9 132.01 111.51 134.9 111.51 134.9 C 111.51 134.9 105.58 188.27 91.39 236.66 C 77.2 285.05 40.5 367.91 40.5 367.91 L 87.46 325.05 L 118.18 367.91 L 149.07 325.05 L 195.86 367.91 C 195.86 367.91 160.29 290.4 145.02 236.55 C 129.75 182.7 124.9 134.9 124.9 134.9 Z" stroke="black" stroke-linecap="round" stroke-linejoin="miter" stroke-width="2"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

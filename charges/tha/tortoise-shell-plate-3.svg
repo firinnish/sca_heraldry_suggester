@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xl="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" version="1.1" viewBox="49.5 60.75 265.5 297" width="265.5" height="297">
+  <defs>
+    <clipPath id="artboard_clip_path">
+      <path d="M 49.5 60.75 L 315 60.75 L 315 346.5 L 299.91 357.75 L 49.5 357.75 Z"/>
+    </clipPath>
+  </defs>
+  <g id="Tortoise-Shell_Plate_(3)" stroke-opacity="1" stroke="none" stroke-dasharray="none" fill="none" fill-opacity="1">
+    <title>Tortoise-Shell Plate (3)</title>
+    <g id="Tortoise-Shell_Plate_(3)_Art" clip-path="url(#artboard_clip_path)">
+      <title>Art</title>
+      <g id="Group_136">
+        <g id="Graphic_135">
+          <path d="M 181.75 63 L 54.85 136.12 L 54.85 282.38 L 181.75 355.5 L 308.65 282.38 L 308.65 136.12 Z M 181.75 108 L 269.61 158.62 L 269.61 259.88 L 181.75 310.5 L 93.89 259.88 L 93.89 158.62 Z" fill="#ffffff"/>
+          <path d="M 181.75 63 L 54.85 136.12 L 54.85 282.38 L 181.75 355.5 L 308.65 282.38 L 308.65 136.12 Z M 181.75 108 L 269.61 158.62 L 269.61 259.88 L 181.75 310.5 L 93.89 259.88 L 93.89 158.62 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </g>
+        <g id="Graphic_134">
+          <path d="M 181.75 115.88 L 100.73 162.56 L 100.73 255.94 L 181.75 302.62 L 262.77 255.94 L 262.77 162.56 Z M 181.75 125.44 L 254.47 167.35 L 254.47 251.15 L 181.75 293.06 L 109.03 251.15 L 109.03 167.35 Z" fill="#ffffff"/>
+          <path d="M 181.75 115.88 L 100.73 162.56 L 100.73 255.94 L 181.75 302.62 L 262.77 255.94 L 262.77 162.56 Z M 181.75 125.44 L 254.47 167.35 L 254.47 251.15 L 181.75 293.06 L 109.03 251.15 L 109.03 167.35 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

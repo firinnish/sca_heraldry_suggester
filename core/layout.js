@@ -25,7 +25,7 @@ import { SAMPLES, insideShield, pointInPolygon, samplesInBox, samplesInside, ord
          frameCentre, frameName, frameScale, CHIEF_BOTTOM, BASE_TOP, BORDURE_WIDTH, ORLE_GAP, ORLE_WIDTH, ARM_HALF,
          DIVISION_VARIANTS, divisionShapes, isLayered, bordureInner, bordureRing } from './geometry.js';
 import { TINCTURES, ARRANGEMENTS, SEMY, familyOf, baseTincture, turnFor } from './catalog.js';
-import { roles } from './shield.js';
+import { roles, COUNTERCHANGED } from './shield.js';
 import { maskFromPolygons, maskFromPicture, where, and, minus, shieldMask, insetMask, inMask, centroid, heights, sides, sidesAt, cuts,
          probeOf, turned, largestFit, fitsAt, bestSpot, clearDistance } from './space.js';
 
@@ -864,13 +864,18 @@ function remembered(key, make) {
   return placings.get(key);
 }
 
+// A CHIEF COUNTERCHANGED is the exception to drawing the field in the space
+// below a chief: the line of division goes cleanly across the whole shield,
+// through the chief as well (the maintainer, 30 November 2026).
+const chiefCounterchanged = groups => groups.some(g => g.kind === 'ordinary' && g.ordinary === 'chief' && g.tincture === COUNTERCHANGED);
+
 function compose(groups, r, division) {
   const frame = frameOf(groups);
   // The frames shapes are drawn in (geometry.js): the field below a chief and
   // inside a bordure; the primary ordinary there too, and also inside an orle
   // (the field itself runs on under an orle); a bordure or orle beside a
   // chief follows the chief's lower edge.
-  const fieldFrame = frameName(frame.chief, frame.bordure ? BORDURE_WIDTH : 0);
+  const fieldFrame = frameName(frame.chief && !chiefCounterchanged(groups), frame.bordure ? BORDURE_WIDTH : 0);
   const innerFrame = frameName(frame.chief, frame.inset);
   const edgeFrame = frameName(frame.chief);
   const centre = frameCentre(innerFrame);
@@ -1025,7 +1030,7 @@ function clearOfLines(field, groups, layout) {
       e.places.every(p => !p.turn) && slivered(e.coverage);
   });
   if (!which.length) return layout;
-  const key = `${field.division}|${layout.frame}|${JSON.stringify(groups.map(signature))}`;
+  const key = `${field.division}|${layout.frame}|${JSON.stringify(groups.map(signature))}`;   // (layout.frame tells a counterchanged chief from another)
   if (!clearCache.has(key)) {
     if (clearCache.size > 3000) clearCache.clear();
     const entries = [...layout.entries];
@@ -1162,7 +1167,7 @@ function placeAll(field, groups) {
   const alone = groups.length === 1 && !groups[0].charged ? groups[0] : null;
   if (alone && (alone.kind === 'ordinary' || (!alone.arranged && (alone.number || 1) <= MAX_NUMBER))) {
     // (the field is drawn in the space below a chief, or inside a bordure)
-    const g = alone, frame = g.kind !== 'ordinary' ? null : g.ordinary === 'chief' ? 'chief' : g.ordinary === 'bordure' ? frameName(false, BORDURE_WIDTH) : null;
+    const g = alone, frame = g.kind !== 'ordinary' ? null : g.ordinary === 'chief' ? (chiefCounterchanged(groups) ? null : 'chief') : g.ordinary === 'bordure' ? frameName(false, BORDURE_WIDTH) : null;
     if (g.kind === 'ordinary') {
       return { frame, entries: [{ ...r[0], kind: g.kind, ok: true, tertiary: null,
                                   shapes: ordinaryShapes(g.ordinary, division, null, 1, lineOf(g), howOf(g)),
@@ -1176,7 +1181,7 @@ function placeAll(field, groups) {
   const suited = groups.some(g => g.kind === 'ordinary' && suitsDivision(g.ordinary, division));
   // (...and where charges are strewn over one part of it)
   const parted = groups.some(g => g.number === SEMY && Number.isInteger(g.part)) ? division : null;
-  const key = JSON.stringify([suited, parted, groups.map(signature)]);
+  const key = JSON.stringify([suited, parted, groups.map(signature), ...(chiefCounterchanged(groups) ? ['chief counterchanged'] : [])]);
   if (!layoutCache.has(key)) {
     if (layoutCache.size > 3000) layoutCache.clear();
     layoutCache.set(key, compose(groups, r, division));

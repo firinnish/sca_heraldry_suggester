@@ -48,12 +48,21 @@ MOST = 10                              # pictures of one charge
 SITE = 'https://heraldicart.org/'
 # Where a charge's page is not simply its name (each opened and checked,
 # November 2026): used only for pictures with no credit in entries.json.
-PAGE_FOR = {'coronet': 'crown', 'maiden': 'woman', 'pickaxe': 'pick', 'psaltry': 'psaltery'}
+PAGE_FOR = {'coronet': 'crown', 'maiden': 'woman', 'pickaxe': 'pick', 'psaltry': 'psaltery',
+            'ash-key': 'ash', 'moor-s-head': 'moor', 'raven-s-head': 'raven'}
 
 # A charge whose pictures differ in their number of points, which the user
 # chooses ("a mullet of six points"): every plain drawing is brought in. (The
 # number is read from the picture's name by core/art.js.)
 POINTS = {'mullet': re.compile(r'^Mullet (\(of \d+ Points, \d+\)|of \d+ Points( \(\d+\))?)$')}
+
+# Labelled, but left out for now (the maintainer, 30 November 2026): the
+# picture chosen is not what the name says, so the blazon would be wrong.
+HELD = {'dog-s-head': 'the picture is three heads conjoined (wanted: one head, to be copied three times)',
+        'stag-s-head': 'the picture is winged (wanted: a plain head, and wings to put on any charge)',
+        'tackle-block': 'a pulley block, but its O&A category is for billets and delfs: the maintainer will look into it'}
+# The same charge labelled twice: the second one's pictures go with the first's.
+MERGED = {'hawk-s-lure': "lure, hawk's"}
 
 # The words in a picture's name that say how the charge is posed or drawn,
 # not what it is. (Anything else in the name makes it a different charge.)
@@ -214,7 +223,12 @@ def main():
         }
 
     for row in labelled:
-        key, source = row.get('key', ''), default_file_of(row)
+        # (the labels and the lists of files say "apple tree", charges.csv "apple-tree")
+        listed, source = row.get('key', ''), default_file_of(row)
+        key = listed if listed in ours else slug(listed)
+        if key in HELD:
+            skipped.append(f'{key}: held back: {HELD[key]}')
+            continue
         label = row.get('label') or key
         charge = ours.get(key)
         if not charge or charge.get('exclude') == 'TRUE' or (row.get('exclude') or '').strip() == 'TRUE':
@@ -234,21 +248,29 @@ def main():
         rows.append(first)
 
         if key in POINTS:
-            for other in group_files.get(key, []):
+            for other in group_files.get(listed, []):
                 name = os.path.basename(other)[:-4]
                 # (not "Mullet of 12 Points" beside "Mullet of 12 Points (1)": an old name of the same)
-                again = any(os.path.basename(x)[:-4] == name + ' (1)' for x in group_files[key])
+                again = any(os.path.basename(x)[:-4] == name + ' (1)' for x in group_files[listed])
                 if other != source and POINTS[key].match(name) and not again and os.path.isfile(os.path.join(ROOT, *other.split('/'))):
                     made = take(key, other, label, False, '')
                     if made:
                         rows.append(made)
             continue
 
+        for other in group_files.get(MERGED.get(key, ''), []):
+            # (some are the first one's own drawings over again: the same entry in the collection)
+            entry = entry_for(os.path.basename(other)[:-4])
+            own = [entry_for(os.path.basename(x)[:-4]) for x in group_files.get(listed, [])]
+            made = take(key, other, label, False, '') if entry and entry not in own else None
+            if made:
+                rows.append(made)
+
         # Other pictures of the same charge: the same thing (`core`), posed
         # or drawn another way.
         core, pose, _ = parts_of(base, label)
         others = {}
-        for other in group_files.get(key, []):
+        for other in group_files.get(listed, []):
             name = os.path.basename(other)[:-4]
             if other == source or re.search(r'\b(Badge|Device)$', name) or not os.path.isfile(os.path.join(ROOT, *other.split('/'))):
                 continue

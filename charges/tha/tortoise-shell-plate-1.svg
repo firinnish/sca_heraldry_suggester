@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xl="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" version="1.1" viewBox="40.5 67.5 283.5 283.5" width="283.5" height="283.5">
+  <defs>
+    <clipPath id="artboard_clip_path">
+      <path d="M 40.5 67.5 L 324 67.5 L 324 340.26 L 307.89 351 L 40.5 351 Z"/>
+    </clipPath>
+    <clipPath id="outer_stroke_clip_path">
+      <path d="M 40.5 67.5 L 324 67.5 L 324 351 L 40.5 351 Z M 182.25 76.63 L 314.98 142.94 L 314.98 275.56 L 182.25 341.87 L 49.52 275.56 L 49.52 142.94 Z M 182.24 121.16 L 91.32 166.55 L 91.32 257.33 L 182.24 302.73 L 273.16 257.33 L 273.16 166.55 Z"/>
+    </clipPath>
+    <clipPath id="outer_stroke_clip_path_2">
+      <path d="M 40.5 67.5 L 324 67.5 L 324 351 L 40.5 351 Z M 182.94 112.35 L 282.48 161.99 L 282.48 261.27 L 182.94 310.91 L 83.41 261.27 L 83.41 161.99 Z"/>
+    </clipPath>
+  </defs>
+  <g id="Tortoise-Shell_Plate_(1)" stroke-opacity="1" stroke="none" stroke-dasharray="none" fill="none" fill-opacity="1">
+    <title>Tortoise-Shell Plate (1)</title>
+    <g id="Tortoise-Shell_Plate_(1)_Art" clip-path="url(#artboard_clip_path)">
+      <title>Art</title>
+      <g id="Group_119">
+        <g id="Graphic_118">
+          <path d="M 182.25 76.63 L 49.52 142.94 L 49.52 275.56 L 182.25 341.87 L 314.98 275.56 L 314.98 142.94 Z M 182.24 121.16 L 273.16 166.55 L 273.16 257.33 L 182.24 302.73 L 91.32 257.33 L 91.32 166.55 Z" fill="#ffffff"/>
+          <path d="M 182.25 76.63 L 49.52 142.94 L 49.52 275.56 L 182.25 341.87 L 314.98 275.56 L 314.98 142.94 Z M 182.24 121.16 L 273.16 166.55 L 273.16 257.33 L 182.24 302.73 L 91.32 257.33 L 91.32 166.55 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" clip-path="url(#outer_stroke_clip_path)"/>
+        </g>
+        <g id="Graphic_117">
+          <path d="M 182.94 112.35 L 83.41 161.99 L 83.41 261.27 L 182.94 310.91 L 282.48 261.27 L 282.48 161.99 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" clip-path="url(#outer_stroke_clip_path_2)"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xl="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" version="1.1" viewBox="63 63 292.5 234" width="292.5" height="234">
+  <defs>
+    <clipPath id="artboard_clip_path">
+      <path d="M 63 63 L 355.5 63 L 355.5 297 L 63 297 Z"/>
+    </clipPath>
+  </defs>
+  <g id="Horn,_Drinking_(2)" stroke="none" stroke-opacity="1" fill-opacity="1" stroke-dasharray="none" fill="none">
+    <title>Horn, Drinking (2)</title>
+    <g id="Horn,_Drinking_(2)_Art" clip-path="url(#artboard_clip_path)">
+      <title>Art</title>
+      <g id="Graphic_22">
+        <title>Bee (1)</title>
+        <rect x="71.6" y="297" width="275.3" height="192.09" id="path"/>
+        <clipPath id="clip_path">
+          <use xl:href="#path"/>
+        </clipPath>
+        <g clip-path="url(#clip_path)">
+          <image xl:href="image788.pdf" width="282" height="226" transform="matrix(.7933588 0 0 .79 97.39 303.78)"/>
+        </g>
+      </g>
+      <g id="Group_35">
+        <g id="Graphic_29">
+          <path d="M 70.07 113.66 C 70.07 113.66 129.79 334.33 348.75 283.94 C 189.6 252.24 157.06 85.29 157.06 85.29 Z" fill="#ffffff"/>
+          <path d="M 70.07 113.66 C 70.07 113.66 129.79 334.33 348.75 283.94 C 189.6 252.24 157.06 85.29 157.06 85.29 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Graphic_28">
+          <path d="M 131.09 146.8 L 172.3 131.8 C 177.82 146.97 163.85 165.99 141.09 174.28 C 118.32 182.56 95.39 176.98 89.87 161.8 L 131.09 146.8 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Graphic_27">
+          <path d="M 137.15 69.91 C 116.25 64.82 88.97 74.75 76.23 92.08 C 63.49 109.42 70.11 127.61 91.02 132.7 C 111.92 137.79 139.2 127.86 151.94 110.53 C 164.68 93.19 158.06 75 137.15 69.91" fill="#ffffff"/>
+          <path d="M 137.15 69.91 C 116.25 64.82 88.97 74.75 76.23 92.08 C 63.49 109.42 70.11 127.61 91.02 132.7 C 111.92 137.79 139.2 127.86 151.94 110.53 C 164.68 93.19 158.06 75 137.15 69.91" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Graphic_33">
+          <path d="M 71.97 119.36 C 75.2 125.5 81.64 130.29 90.85 132.53 C 111.75 137.63 139.03 127.7 151.77 110.36 C 156.24 104.28 158.33 98.09 158.25 92.41 C 155.56 85.21 148.77 79.51 138.5 77.01 C 117.81 71.97 90.8 81.8 78.19 98.96 C 73.07 105.93 71.1 113.04 71.97 119.36 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

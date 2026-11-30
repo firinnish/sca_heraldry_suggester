@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xl="http://www.w3.org/1999/xlink" version="1.1" xmlns:dc="http://purl.org/dc/elements/1.1/" viewBox="58.5 85.5 306 99" width="306" height="99">
+  <defs>
+    <clipPath id="artboard_clip_path">
+      <path d="M 58.5 85.5 L 364.5 85.5 L 364.5 184.5 L 58.5 184.5 Z"/>
+    </clipPath>
+  </defs>
+  <g id="Door_Bolt_(2)" stroke-opacity="1" fill="none" fill-opacity="1" stroke-dasharray="none" stroke="none">
+    <title>Door Bolt (2)</title>
+    <g id="Door_Bolt_(2)_Art" clip-path="url(#artboard_clip_path)">
+      <title>Art</title>
+      <g id="Group_385">
+        <g id="Graphic_405">
+          <path d="M 74.98 115.36 L 355.5 115.36 L 348.02 106.01 L 67.5 106.01 Z" fill="#e1e1e1"/>
+          <path d="M 74.98 115.36 L 355.5 115.36 L 348.02 106.01 L 67.5 106.01 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </g>
+        <g id="Graphic_404">
+          <path d="M 74.98 115.36 L 74.98 160.25 L 67.5 150.9 L 67.5 106.01 Z" fill="#e1e1e1"/>
+          <path d="M 74.98 115.36 L 74.98 160.25 L 67.5 150.9 L 67.5 106.01 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </g>
+        <g id="Graphic_403">
+          <rect x="74.98" y="115.36" width="280.52" height="44.88" fill="#ffffff"/>
+          <rect x="74.98" y="115.36" width="280.52" height="44.88" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </g>
+        <g id="Graphic_402">
+          <rect x="132.95" y="109.75" width="18.7" height="69.19" fill="#ffffff"/>
+          <rect x="132.95" y="109.75" width="18.7" height="69.19" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </g>
+        <g id="Graphic_401">
+          <path d="M 151.66 109.75 L 132.95 109.75 L 117.99 91.05 L 136.69 91.05 Z" fill="#e1e1e1"/>
+          <path d="M 151.66 109.75 L 132.95 109.75 L 117.99 91.05 L 136.69 91.05 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </g>
+        <g id="Graphic_400">
+          <rect x="295.66" y="109.75" width="18.7" height="69.19" fill="#ffffff"/>
+          <rect x="295.66" y="109.75" width="18.7" height="69.19" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </g>
+        <g id="Graphic_399">
+          <path d="M 314.36 109.75 L 295.66 109.75 L 280.69 91.05 L 299.4 91.05 Z" fill="#e1e1e1"/>
+          <path d="M 314.36 109.75 L 295.66 109.75 L 280.69 91.05 L 299.4 91.05 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </g>
+        <g id="Graphic_398">
+          <path d="M 123.98 160.25 L 132.95 171.47 L 132.95 171.47 L 132.95 160.25 Z" fill="#e1e1e1"/>
+          <path d="M 123.98 160.25 L 132.95 171.47 L 132.95 171.47 L 132.95 160.25 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </g>
+        <g id="Graphic_397">
+          <path d="M 117.99 160.25 L 132.95 178.95 L 132.95 175.21 L 132.95 171.47 L 132.95 117.23 L 132.95 109.75 L 117.99 91.05 L 117.99 98.53 L 129.21 112.56 L 129.21 166.79 L 123.98 160.25 Z" fill="#e1e1e1"/>
+          <path d="M 117.99 160.25 L 132.95 178.95 L 132.95 175.21 L 132.95 171.47 L 132.95 117.23 L 132.95 109.75 L 117.99 91.05 L 117.99 98.53 L 129.21 112.56 L 129.21 166.79 L 123.98 160.25 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </g>
+        <g id="Graphic_396">
+          <path d="M 286.68 160.25 L 295.66 171.47 L 295.66 171.47 L 295.66 160.25 Z" fill="#e1e1e1"/>
+          <path d="M 286.68 160.25 L 295.66 171.47 L 295.66 171.47 L 295.66 160.25 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </g>
+        <g id="Graphic_395">
+          <path d="M 280.69 160.25 L 295.66 178.95 L 295.66 175.21 L 295.66 171.47 L 295.66 117.23 L 295.66 109.75 L 280.69 91.05 L 280.69 98.53 L 291.92 112.56 L 291.92 166.79 L 286.68 160.25 Z" fill="#e1e1e1"/>
+          <path d="M 280.69 160.25 L 295.66 178.95 L 295.66 175.21 L 295.66 171.47 L 295.66 117.23 L 295.66 109.75 L 280.69 91.05 L 280.69 98.53 L 291.92 112.56 L 291.92 166.79 L 286.68 160.25 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </g>
+        <g id="Graphic_394">
+          <rect x="177.84" y="141.55" width="7.48" height="29.92" fill="#e1e1e1"/>
+          <rect x="177.84" y="141.55" width="7.48" height="29.92" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </g>
+        <g id="Graphic_393">
+          <path d="M 177.84 141.55 L 162.88 122.84 L 162.88 152.77 L 177.84 171.47 Z" fill="#e1e1e1"/>
+          <path d="M 177.84 141.55 L 162.88 122.84 L 162.88 152.77 L 177.84 171.47 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </g>
+        <g id="Graphic_392">
+          <path d="M 185.32 141.55 L 177.84 141.55 L 162.88 122.84 L 170.36 122.84 Z" fill="#e1e1e1"/>
+          <path d="M 185.32 141.55 L 177.84 141.55 L 162.88 122.84 L 170.36 122.84 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </g>
+        <g id="Graphic_391">
+          <rect x="177.84" y="141.55" width="7.48" height="29.92" fill="#ffffff"/>
+          <rect x="177.84" y="141.55" width="7.48" height="29.92" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </g>
+        <g id="Graphic_390">
+          <path d="M 177.84 141.55 L 162.88 122.84 L 162.88 152.77 L 177.84 171.47 Z" fill="#e1e1e1"/>
+          <path d="M 177.84 141.55 L 162.88 122.84 L 162.88 152.77 L 177.84 171.47 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </g>
+        <g id="Graphic_389">
+          <path d="M 185.32 141.55 L 177.84 141.55 L 162.88 122.84 L 170.36 122.84 Z" fill="#e1e1e1"/>
+          <path d="M 185.32 141.55 L 177.84 141.55 L 162.88 122.84 L 170.36 122.84 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </g>
+        <g id="Graphic_388">
+          <rect x="254.51" y="141.55" width="7.48" height="29.92" fill="#ffffff"/>
+          <rect x="254.51" y="141.55" width="7.48" height="29.92" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </g>
+        <g id="Graphic_387">
+          <path d="M 254.51 141.55 L 239.55 122.84 L 239.55 152.77 L 254.51 171.47 Z" fill="#e1e1e1"/>
+          <path d="M 254.51 141.55 L 239.55 122.84 L 239.55 152.77 L 254.51 171.47 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </g>
+        <g id="Graphic_386">
+          <path d="M 261.99 141.55 L 254.51 141.55 L 239.55 122.84 L 247.03 122.84 Z" fill="#e1e1e1"/>
+          <path d="M 261.99 141.55 L 254.51 141.55 L 239.55 122.84 L 247.03 122.84 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -374,8 +374,9 @@ function drawTurned(group, paint, picture, { cx, cy, size, turn }, turning, ctx)
 // One group as the layout (layout.js) has placed it, then whatever lies on it.
 function drawGroup(group, entry, field, ctx, frame) {
   if (!entry.ok) return '';                         // no arrangement for it yet
-  // A counterchanged chief shows the field as it would be without the chief.
-  const own = group.kind === 'ordinary' && group.ordinary === 'chief' ? null : frame;
+  // (A counterchanged chief shows the field as it is drawn under it, which is
+  // then not squeezed below the chief: layout.js, chiefCounterchanged.)
+  const own = group.kind === 'ordinary' && group.ordinary === 'chief' && group.tincture !== COUNTERCHANGED ? null : frame;
   let out;
   if (group.kind === 'ordinary') out = drawOrdinary(group, entry.shapes, field, ctx, own);
   else {

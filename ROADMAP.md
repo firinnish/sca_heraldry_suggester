@@ -842,3 +842,13 @@ Answered (kept for the record):
   not held up). If the page ever feels slow, `window.renderTimes` in the
   browser console says how long each part took.
 - Move `apps/suggester/heraldry_mvp.html` onto `core/`.
+
+## Charges for the maintainer to look into (begun 30 November 2026)
+
+- **Block** (tackle block): the picture is a pulley; its O&A category (BILLET
+  AND DELF) is for something else. Left out (`HELD` in `tools/import_tha.py`).
+- **Dog's head, stag's head:** plain pictures wanted (with the heads).
+- **Wings on nearly any charge,** by gluing wings on ("a stag's head winged").
+- **Several of a charge conjoined** ("three dogs' heads conjoined") from one
+  picture copied.
+- **Moor's head:** taken out on purpose (30 November 2026). Do not bring it back.

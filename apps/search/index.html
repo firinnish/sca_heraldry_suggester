@@ -284,6 +284,11 @@ const TEXT = {
   bgHidden: (most, picked) => `Some backgrounds are hidden because they can only contain ${most} colour${most === 1 ? '' : 's'} and you have selected ${picked}. Choose fewer background colours to show them.`, // (the maintainer's words, 29 November 2026)
   // (a user's words, 29 November 2026)
   hideUnavailable: 'hide all unavailable options',
+  // Charges only some people may register (the maintainer's words, 30 November 2026).
+  restricted: {
+    crown: 'Crowns are only registerable in the SCA for people with certain awards - please check you are eligible before submission',
+    laurel: 'Laurel wreaths are only registerable to branches (not individuals) in the SCA',
+  },
   // Quarterly with a complex line: which of its two lines that is.
   lineOnLabel: 'on',                                                    // DRAFT
   lineOn: { '': 'both lines', fess: 'the per fess line only', pale: 'the per pale line only' }, // DRAFT
@@ -1581,6 +1586,7 @@ function whyLine(greyed) {
 // has been answered (see "Pictures that take a moment"); until then the card
 // shows what was greyed before.
 const lastTried = new Map();
+const RESTRICTED = { crown: 'crown', coronet: 'crown', 'laurel-wreath': 'laurel' };
 function slotBlock(slot, c) {
   const item = state.items[slot];
   const { list, at } = itemList(slot);
@@ -1618,6 +1624,8 @@ function slotBlock(slot, c) {
     ? `<span>${esc(TEXT.youSelected(choiceName(item.choice)))}</span><button class="link-btn" type="button" data-remove="${slot}">${esc(TEXT.chargeRemove)}</button>`
     : `<span>${esc(TEXT.noneSelected)}</span>`}</div>` +
     shieldSVG(currentField(), { charges: group ? [group] : [] });
+  const restricted = item.choice && item.choice.kind === 'charge' ? RESTRICTED[item.choice.id] : null;
+  if (restricted) html += `<p class="why-line" role="alert">${esc(TEXT.restricted[restricted])}</p>`;
 
   if (!item.choice || item.choice.kind === 'charge') {
     const stop = n => {

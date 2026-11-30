@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xl="http://www.w3.org/1999/xlink" version="1.1" xmlns:dc="http://purl.org/dc/elements/1.1/" viewBox="45 60.75 274.5 355.5" width="274.5" height="355.5">
+  <defs>
+    <clipPath id="artboard_clip_path">
+      <path d="M 45 60.75 L 319.5 60.75 L 319.5 416.25 L 45 416.25 Z"/>
+    </clipPath>
+  </defs>
+  <g id="Linden_Leaf_(1)" stroke-opacity="1" fill="none" fill-opacity="1" stroke-dasharray="none" stroke="none">
+    <title>Linden Leaf (1)</title>
+    <g id="Linden_Leaf_(1)_Layer_2" clip-path="url(#artboard_clip_path)">
+      <title>Layer 2</title>
+      <g id="Group_3">
+        <g id="Graphic_6">
+          <title>path21</title>
+          <path d="M 182.79 68.16 L 182.79 298.99 C 204.21 321.71 238.93 331.36 268.77 322.88 C 298.6 314.4 316.76 289.73 313.72 261.78 C 312.78 214.27 287.31 169.6 243.86 139.23 C 213.84 122.5 192.07 97.17 182.79 68.16 Z" fill="#ffffff"/>
+          <path d="M 182.79 68.16 L 182.79 298.99 C 204.21 321.71 238.93 331.36 268.77 322.88 C 298.6 314.4 316.76 289.73 313.72 261.78 C 312.78 214.27 287.31 169.6 243.86 139.23 C 213.84 122.5 192.07 97.17 182.79 68.16 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Graphic_5">
+          <title>path26</title>
+          <path d="M 181.71 68.16 L 181.71 298.99 C 160.29 321.71 125.57 331.36 95.73 322.88 C 65.9 314.4 47.74 289.73 50.78 261.78 C 51.72 214.27 77.19 169.6 120.64 139.23 C 150.66 122.5 172.43 97.17 181.71 68.16 Z" fill="#ffffff"/>
+          <path d="M 181.71 68.16 L 181.71 298.99 C 160.29 321.71 125.57 331.36 95.73 322.88 C 65.9 314.4 47.74 289.73 50.78 261.78 C 51.72 214.27 77.19 169.6 120.64 139.23 C 150.66 122.5 172.43 97.17 181.71 68.16 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Graphic_4">
+          <title>path31</title>
+          <path d="M 171.71 397.78 L 182.87 63 L 192.78 397.78 C 192.9 403.51 190.92 408.89 187.61 411.81 C 184.3 414.73 180.19 414.73 176.88 411.81 C 173.57 408.89 171.59 403.51 171.71 397.78 Z" fill="#ffffff"/>
+          <path d="M 171.71 397.78 L 182.87 63 L 192.78 397.78 C 192.9 403.51 190.92 408.89 187.61 411.81 C 184.3 414.73 180.19 414.73 176.88 411.81 C 173.57 408.89 171.59 403.51 171.71 397.78 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
