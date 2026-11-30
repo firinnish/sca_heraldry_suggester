@@ -284,6 +284,9 @@ const TEXT = {
   bgHidden: (most, picked) => `Some backgrounds are hidden because they can only contain ${most} colour${most === 1 ? '' : 's'} and you have selected ${picked}. Choose fewer background colours to show them.`, // (the maintainer's words, 29 November 2026)
   // (a user's words, 29 November 2026)
   hideUnavailable: 'hide all unavailable options',
+  // Quarterly with a complex line: which of its two lines that is.
+  lineOnLabel: 'on',                                                    // DRAFT
+  lineOn: { '': 'both lines', fess: 'the per fess line only', pale: 'the per pale line only' }, // DRAFT
   points: 'points',                                                     // DRAFT (how many points a mullet has)
   bgNoMatch: 'No background matches that.',                             // DRAFT
   swapParts: 'Swap the parts',
@@ -452,6 +455,7 @@ const TEXT = {
   clearAll: 'clear all',
   savePng: 'save as png',
   saveOutlines: 'save as png (outlines only)',
+  saveTemplate: 'download png - SCA template',                         // (the maintainer's words, 30 November 2026)
   saveFailed: 'Sorry, the picture could not be saved in this browser.', // DRAFT
   // The one line under a colour menu saying why some colours are greyed:
   // "Azure is not available because the charge cannot be the same colour as
@@ -1172,7 +1176,7 @@ function bgName(field) {
     const t = field.tincture ? TINCTURES[field.tincture] : null;
     return t && t.kind !== 'colour' && t.kind !== 'metal' ? t.name : TEXT.bgGroups.plain;
   }
-  const own = f => DIVISIONS[f.division].name + (f.line && f.line !== 'plain' ? ` ${LINES[f.line].name}` : '');
+  const own = f => DIVISIONS[f.division].name + (f.line && f.line !== 'plain' ? ` ${f.lineOn && f.division === 'quarterly' ? `per ${f.lineOn} ` : ''}${LINES[f.line].name}` : '');
   return [own(field), ...field.parts.filter(p => p.type === 'divided').map(own)].join(` ${TEXT.and} `);
 }
 
@@ -1332,6 +1336,10 @@ function bgPickedBox() {
 
   const [top, over] = f.division.split('+');
   if (canBeLined(f.division)) html += `<label class="line-row">${esc(TEXT.fieldLineLabel)} ${lineMenu('data-field-line', f.line)}</label>`;
+  if (f.division === 'quarterly' && f.line && f.line !== 'plain') {
+    html += `<label class="line-row">${esc(TEXT.lineOnLabel)} <select data-line-on>` + Object.entries(TEXT.lineOn).map(([id, label]) =>
+      `<option value="${id}"${(f.lineOn || '') === id ? ' selected' : ''}>${esc(label)}</option>`).join('') + `</select></label>`;
+  }
   // A second division counterchanged over the first: "orly and chevronelly"
   // (the maintainer, November 2026). Only when each part is one plain colour.
   if (DIVISIONS[top].parts === 2 && f.parts.every(p => p.type === 'plain')) {
@@ -2242,7 +2250,8 @@ function renderCurrent() {
     `<a class="search-link" href="${esc(complexSearchURL(patterns))}" target="_blank" rel="noopener">${esc(TEXT.searchLink)}</a>` +
     (needs && patterns.length ? `<p class="why-line" style="text-align:center">${esc(TEXT.searchNeeds)}</p>` : '') +
     `<div class="save-row"><button class="plain-btn" type="button" data-save="colour">${esc(TEXT.savePng)}</button>` +
-    `<button class="plain-btn" type="button" data-save="outlines">${esc(TEXT.saveOutlines)}</button></div>` +
+    `<button class="plain-btn" type="button" data-save="outlines">${esc(TEXT.saveOutlines)}</button>` +
+    `<button class="plain-btn" type="button" data-save="template">${esc(TEXT.saveTemplate)}</button></div>` +
     `<div class="save-row"><button class="plain-btn" type="button" data-walkthrough>${esc(TEXT.saveAndAddName)}</button></div>` +
     `<p class="note" id="saveNote" role="status" hidden></p>` + creditsLine(shield.groups) +
     (noTinctures ? `<p class="note">${esc(TEXT.tincturesNotIndexed)}</p>` : '') +
@@ -2615,16 +2624,17 @@ function clearAll() {
 
 // Save the shield shown top right as a PNG (core/export.js): coloured in, or
 // its outlines alone. The file is named after the blazon.
-async function savePicture(outlines) {
+async function savePicture(kind) {
+  const outlines = kind === 'outlines', template = kind === 'template';
   const shield = shownShield();
   const name = blazon(shield.field, shield.groups, words).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80) || 'shield';
   const note = $('saveNote');
   if (note) note.hidden = true;
   try {
-    const blob = await shieldPNG(shield.field, shield.groups, { outlines });
+    const blob = await shieldPNG(shield.field, shield.groups, { outlines, template });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
-    link.download = `${name}${outlines ? '-outlines' : ''}.png`;
+    link.download = `${name}${outlines ? '-outlines' : template ? '-sca-template' : ''}.png`;
     document.body.append(link);
     link.click();
     link.remove();
@@ -2647,7 +2657,7 @@ document.addEventListener('click', e => {
   // background colours, or one possible colour for a charge: see
   // assumeFieldColours and assumeChargeColours.)
   let refocus = null, assume = false, assumeCharge = false;
-  if (d.save) { savePicture(d.save === 'outlines'); return; }
+  if (d.save) { savePicture(d.save); return; }
   if (d.form) { generateForm(d.form); return; }
   if ('walkthrough' in d) { toWalkthrough(); return; }
   if (d.makeSuggestion) {
@@ -2925,6 +2935,15 @@ document.addEventListener('change', e => {
     return;
   }
   // The line the background is divided with, or an ordinary's edges are drawn with.
+  const lineOn = e.target.closest('select[data-line-on]');
+  if (lineOn) {
+    const { lineOn: before, ...rest } = state.field;
+    state.field = lineOn.value ? { ...rest, lineOn: lineOn.value } : rest;
+    tidy();
+    render();
+    document.querySelector('select[data-line-on]')?.focus({ preventScroll: true });
+    return;
+  }
   const line = e.target.closest('select[data-field-line], select[data-line-select]');
   if (line) {
     const slot = line.dataset.lineSelect;

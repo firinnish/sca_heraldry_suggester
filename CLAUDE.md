@@ -732,3 +732,16 @@ Read README.md for the layout and ROADMAP.md for what is built and what is next.
 - Browsers keep files for 10 minutes: a page that imports a NEW name from an
   existing file breaks for anyone holding the old copy. Avoid new exports on
   a page's import list where something else will do.
+
+## More from users (30 November 2026)
+- BELOW A CHIEF the primary charges are centred on the line the field is
+  divided at there (`level` in `layout.js`), not wherever they could be
+  largest. Not yet so without a chief: two in fess sit above the fess line.
+- CHECKY AND LOZENGY: six squares across by default, twelve (`FINER` in
+  `layout.js`) only where fewer than eight whole ones would be left in sight
+  (`needsFiner`). A deliberate rule of the maintainer's: do not remove it.
+- QUARTERLY can have one complex line: `lineOn` ('fess' or 'pale') on the
+  field. The O&A codes it like quarterly with both lines complex.
+- "download png - SCA template": the design on `blank_device_image.png`
+  (`template` in `export.js`), for OSCAR, which shows see-through as black.
+- Ansteorra's device form now has fields like the others.

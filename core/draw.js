@@ -127,7 +127,7 @@ function drawField(field, ctx, regions = [], key = 'whole', frame = null, inside
   // (Only the whole field's own division has a variant, not a part's.)
   const variant = regions.length ? null : ctx.variant;
   // (with the field's complex line, if it has one: "per pale wavy")
-  return divisionShapes(field.division, frame, variant, field.line, inside).map((polygons, i) => {
+  return divisionShapes(field.division, frame, variant, field.line, inside, field.lineOn || null).map((polygons, i) => {
     const clipId = `${ctx.id}-c${ctx.clips++}`, d = pathOf(polygons);
     // (layered shapes, such as orly's, make their pieces by "evenodd": geometry.js)
     ctx.defs.push(`<clipPath id="${clipId}"><path d="${d}"${isLayered(field.division) ? ' clip-rule="evenodd"' : ''}/></clipPath>`);

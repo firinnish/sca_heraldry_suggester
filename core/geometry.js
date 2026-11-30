@@ -565,11 +565,12 @@ const KEEPS_ITS_SHAPE = new Set(['checky', 'lozengy']);
 // `line` (optional): a complex line to draw the division with (LINE_SHAPES).
 // Only drawing asks for it; the rules and the layout work from the plain
 // shapes, which differ by no more than the depth of the line.
+// `lineOn` (optional): for quarterly, the one of its lines that is complex ('fess' or 'pale').
 // `inside` (optional): for a part of a divided field that is divided again,
 // which part: [[division, part], ...], outermost first (see insidePart).
-export function divisionShapes(division, frame = null, variant = null, line = null, inside = null) {
+export function divisionShapes(division, frame = null, variant = null, line = null, inside = null, lineOn = null) {
   if (line === 'plain' || !LINE_SHAPES[line] || division.includes('+') || KEEPS_ITS_SHAPE.has(division)) line = null;
-  const key = `${division}|${frame}|${variant}` + (line ? `|${line}` : '') + (inside ? `|in ${JSON.stringify(inside)}` : '');
+  const key = `${division}|${frame}|${variant}` + (line ? `|${line}` : '') + (inside ? `|in ${JSON.stringify(inside)}` : '') + (line && lineOn ? `|on ${lineOn}` : '');
   if (!divisionCache.has(key)) {
     if (!division.split('+').every(d => DIVISION_SHAPES[d])) throw new Error('No shape for division: ' + division);
     const plainParts = insidePart(division, shapesOf(division, variant), inside);
@@ -578,7 +579,7 @@ export function divisionShapes(division, frame = null, variant = null, line = nu
     // one near the middle gets a shallower line, or it would be all line.)
     const redraw = division === 'orly'
       ? polygons => polygons.map(p => (p === EVERYWHERE ? p : linedLoop(p, line, true)))
-      : polygons => linedShapes(polygons, line);
+      : polygons => linedShapes(polygons, line, lineOn ? { pick: (x, y) => (Math.abs(y) > Math.abs(x)) === (lineOn === 'fess') } : {});
     const parts = line ? plainParts.map(redraw) : plainParts;
     divisionCache.set(key, parts.map(polygons => intoFrame(polygons, frame, KEEPS_ITS_SHAPE.has(division))));
   }

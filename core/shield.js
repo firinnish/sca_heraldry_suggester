@@ -50,7 +50,7 @@ export function partedField(tincture) {
   return parted ? divided(parted.division, parted.parts.map(plain), parted.line) : null;
 }
 
-export function divided(division, parts, line = 'plain') {
+export function divided(division, parts, line = 'plain', lineOn = null) {
   const def = DIVISIONS[division];
   if (!def) throw new Error('Unknown division: ' + division);
   if (parts.length !== def.parts) {
@@ -59,7 +59,9 @@ export function divided(division, parts, line = 'plain') {
   // `line`: 'plain', or a complex line (catalog.js: LINES): "per pale wavy".
   checkLine(line);
   if (!canBeLined(division)) line = 'plain';
-  return { type: 'divided', division, line, parts };
+  // `lineOn`: for quarterly, which of its two lines is the complex one: null
+  // = both, 'fess' or 'pale' ("quarterly per fess embattled argent and gules").
+  return { type: 'divided', division, line, parts, ...(lineOn && division === 'quarterly' && line !== 'plain' ? { lineOn } : {}) };
 }
 const checkLine = line => { if (line !== 'plain' && !LINES[line]) throw new Error('Unknown line: ' + line); };
 
@@ -305,7 +307,10 @@ function fieldWords(field, words, strewn = null) {
     ? parts.join(' and ')
     : parts.slice(0, -1).join(', ') + ', and ' + parts[parts.length - 1];
   // "Per pale wavy azure and argent"
-  const line = field.line && field.line !== 'plain' ? ' ' + LINES[field.line].name : '';
+  // "Quarterly per fess embattled argent and gules": the O&A's wording (it
+  // codes the line the same whichever of the two it is).
+  const on = field.lineOn && field.division === 'quarterly' ? `per ${field.lineOn} ` : '';
+  const line = field.line && field.line !== 'plain' ? ' ' + on + LINES[field.line].name : '';
   return DIVISIONS[field.division].name + line + ' ' + list;
 }
 

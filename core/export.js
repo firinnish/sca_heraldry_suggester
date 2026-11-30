@@ -109,10 +109,47 @@ async function dots(svg, width) {
 const asPNG = canvas => new Promise((done, fail) =>
   canvas.toBlob(blob => (blob ? done(blob) : fail(new Error('the browser could not make the PNG'))), 'image/png'));
 
+// THE SCA TEMPLATE: the blank device picture kept with the kingdoms' forms
+// (white, with the outline, its marks and the note about sizes), with the
+// design put over its shield. For OSCAR, which shows a see-through picture
+// as black (a user and the maintainer, 30 November 2026). These are measured
+// off that picture, in its own dots: the middle of the outline's line on
+// the left, right and top, and how wide the line is. (Ours fits it exactly:
+// the two shields are the same shape.) It is drawn at twice its size, so
+// that the design is sharp.
+const TEMPLATE = { href: new URL('../kingdom_forms/blank_device_image.png', import.meta.url).href,
+                   left: 10, right: 701.5, top: 11, line: 3.7, larger: 2 };
+async function onTemplate(field, groups) {
+  const blank = new Image();
+  blank.crossOrigin = 'anonymous';
+  await new Promise((done, fail) => { blank.onload = done; blank.onerror = () => fail(new Error('could not load the template')); blank.src = TEMPLATE.href; });
+  const k = TEMPLATE.larger, unit = k * (TEMPLATE.right - TEMPLATE.left) / 98;       // dots to a unit of our shield
+  const shield = await shieldPNG(field, groups, { width: Math.round(unit * 100), outlineWidth: TEMPLATE.line * k / unit });
+  const url = URL.createObjectURL(shield);
+  try {
+    const picture = new Image();
+    await new Promise((done, fail) => { picture.onload = done; picture.onerror = () => fail(new Error('could not open the shield')); picture.src = url; });
+    const canvas = document.createElement('canvas');
+    canvas.width = blank.naturalWidth * k;
+    canvas.height = blank.naturalHeight * k;
+    const pen = canvas.getContext('2d');
+    pen.fillStyle = '#fff';
+    pen.fillRect(0, 0, canvas.width, canvas.height);
+    pen.imageSmoothingQuality = 'high';
+    pen.drawImage(blank, 0, 0, canvas.width, canvas.height);
+    pen.drawImage(picture, TEMPLATE.left * k - unit, TEMPLATE.top * k - unit, unit * 100, unit * 120);
+    return asPNG(canvas);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
 // The shield as a PNG: a promise of a Blob.
+//   template: true for the design on the SCA template (nothing see-through).
 //   outlines: true for the lines alone; otherwise coloured in.
 // `outlineWidth` (optional): the shield outline's width (draw.js: shieldSVG).
-export async function shieldPNG(field, groups = [], { outlines = false, width = PNG_WIDTH, outlineWidth = 2 } = {}) {
+export async function shieldPNG(field, groups = [], { outlines = false, template = false, width = PNG_WIDTH, outlineWidth = 2 } = {}) {
+  if (template) return onTemplate(field, groups);
   if (outlines) {
     const { canvas, pen, image } = await dots(shieldSVG(field, { charges: groups, mode: 'lines', outlineWidth }), width);
     const d = image.data;

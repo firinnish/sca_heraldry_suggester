@@ -27,10 +27,7 @@
 export const KINGDOMS = [
   { id: 'antir', name: 'An Tir', fillable: true,
     instructions: 'https://antirheralds.org/registration/#submission' },
-  // (Ansteorra's form as published is encrypted with an empty password,
-  // which pdf-lib cannot open; the copy here is the same form saved without
-  // it. It has no fields: the picture and blazon are drawn onto the page.)
-  { id: 'ansteorra', name: 'Ansteorra', fillable: false,
+  { id: 'ansteorra', name: 'Ansteorra', fillable: true,
     instructions: 'https://ansteorra.org/heraldry/submissions/' },
   { id: 'atenveldt', name: 'Atenveldt', fillable: true,
     instructions: 'https://wiki.atenveldt.org/index.php?title=Heraldry:Submission_Instructions' },

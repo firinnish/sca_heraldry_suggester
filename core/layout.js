@@ -21,7 +21,7 @@
 // part of the field each charge lies on), so the two can never disagree.
 
 import { getPicture, turnedPicture } from './art.js';
-import { SAMPLES, insideShield, pointInPolygon, samplesInBox, ordinarySamples, ordinaryShapes, suitsDivision, partMap,
+import { SAMPLES, insideShield, pointInPolygon, samplesInBox, samplesInside, ordinarySamples, ordinaryShapes, suitsDivision, partMap,
          frameCentre, frameName, frameScale, CHIEF_BOTTOM, BASE_TOP, BORDURE_WIDTH, ORLE_GAP, ORLE_WIDTH, ARM_HALF,
          DIVISION_VARIANTS, divisionShapes, isLayered, bordureInner, bordureRing } from './geometry.js';
 import { TINCTURES, ARRANGEMENTS, SEMY, familyOf, baseTincture, turnFor } from './catalog.js';
@@ -390,14 +390,16 @@ const howOf = group => (group.kind !== 'ordinary' ? null : group.voided ? 'voide
 // share, all as large as the tightest share allows.
 // `corner`: true = something stands in the dexter chief corner of the space
 // (a canton), which a line of charges in bend must start clear of.
-function placeIn(group, region, splitAt = null, corner = false) {
+// `level` (optional): the height the charges are centred on (below a chief,
+// the line the field is divided at: see compose).
+function placeIn(group, region, splitAt = null, corner = false, level = null) {
   const shape = pictureOf(group);
   if (group.number === SEMY) return placeSemy(shape, region);
   // (How many has not been chosen, but how they are set out has: drawn as
   // three, or as many as that arrangement takes.)
   const number = group.number || (group.arranged && ARRANGEMENTS[group.arranged]
     ? [3, 5, 4, 2].find(n => ARRANGEMENTS[group.arranged].numbers.includes(n)) : 1);
-  if (group.arranged || number > MAX_NUMBER) return placeArranged(group, shape, number, region, corner);
+  if (group.arranged || number > MAX_NUMBER) return placeArranged(group, shape, number, region, corner, level);
   const [cx, cy] = splitAt || centroid(region);
   let shares;
   if (number === 1) shares = [region];
@@ -406,6 +408,10 @@ function placeIn(group, region, splitAt = null, corner = false) {
   else shares = [where(region, (x, y) => x < cx && y < cy), where(region, (x, y) => x >= cx && y < cy), where(region, (x, y) => y >= cy)];
   const probe = probeFor(shape);
   const centres = shares.map(centroid);
+  if (level !== null) {
+    const ys = centres.map(c => c[1]), off = level - (Math.min(...ys) + Math.max(...ys)) / 2;
+    centres.forEach(c => { c[1] += off; });
+  }
   const size = FILL * Math.min(...shares.map((share, k) => largestFit(probe, share, centres[k][0], centres[k][1])));
   return { shape, places: centres.map(([x, y]) => ({ cx: x, cy: y, size, turn: 0 })) };
 }
@@ -445,7 +451,7 @@ const SIDEWAYS_TOO = new Set(['bend', 'bendSinister']);
 const APART = 1.12;                // charges keep this much of their own size between centres
 const SPREAD = 0.45;               // a slanting line reaches across at least this share of the space
 
-function placeArranged(group, shape, number, region, corner = false) {
+function placeArranged(group, shape, number, region, corner = false, level = null) {
   const id = group.arranged || null;
   if (id && !(ARRANGEMENTS[id] && ARRANGEMENTS[id].numbers.includes(number))) return null;
   const make = id ? PATTERNS[id] : USUAL[number];
@@ -453,12 +459,14 @@ function placeArranged(group, shape, number, region, corner = false) {
   // The pattern, measured from its own middle.
   let pattern = make(number);
   const mean = k => pattern.reduce((s, p) => s + p[k], 0) / pattern.length;
-  const mu = mean(0), mv = mean(1);
+  // (held at a level, it is the middle between its highest and lowest rows that is held there)
+  const mu = mean(0), mv = level === null ? mean(1) : (Math.min(...pattern.map(p => p[1])) + Math.max(...pattern.map(p => p[1]))) / 2;
   pattern = pattern.map(([u, v]) => [u - mu, v - mv]);
   const span = k => Math.max(...pattern.map(p => p[k])) - Math.min(...pattern.map(p => p[k]));
 
   const probe = probeFor(shape);
-  const [cx, cy] = centroid(region), [top, bottom] = heights(region);
+  const [cx, middle] = centroid(region), [top, bottom] = heights(region);
+  const cy = level === null ? middle : level;
   const square = SQUARE.has(id);
   // How far apart two of these charges must be in a given direction
   // (worked out for every five degrees, and remembered).
@@ -540,7 +548,7 @@ function placeArranged(group, shape, number, region, corner = false) {
     if (span(0) > 0) moves.push([1, 0, 0, 0]);
     if (span(1) > 0) moves.push([0, 1, 0, 0]);
   }
-  moves.push([0, 0, 0, 1]);
+  if (level === null) moves.push([0, 0, 0, 1]);
   if (SIDEWAYS_TOO.has(id)) moves.push([0, 0, 1, 0]);
   const climb = (from, allowed) => {
     let at = from, atSize = sizeFor(from);
@@ -573,7 +581,7 @@ function placeArranged(group, shape, number, region, corner = false) {
   if (!square && span(0) > 0) {
     const across = v => { const us = pattern.filter(p => p[1] === v).map(p => p[0]); return Math.max(...us) - Math.min(...us); };
     const row = [...new Set(pattern.map(p => p[1]))].sort((a, b) => across(b) - across(a) || b - a)[0];
-    const upAndDown = [...(span(1) > 0 ? [[0, 1, 0, 0]] : []), [0, 0, 0, 1]];
+    const upAndDown = [...(span(1) > 0 ? [[0, 1, 0, 0]] : []), ...(level === null ? [[0, 0, 0, 1]] : [])];
     let even = best, evenSize = bestSize;
     for (let pass = 0; pass < 4; pass++) {
       const ends = sidesAt(region, cy + even[3] + row * even[1]);
@@ -906,7 +914,13 @@ function compose(groups, r, division) {
     if (wanted.includes('chief')) region = where(region, (x, y) => y >= chiefLine);
     if (wanted.includes('base')) region = where(region, (x, y) => y <= baseLine);
     const whole = region === frame.mask && !frame.chief && !frame.base && !frame.lopsided;
-    const found = remembered(['primary', drawnAs(primary), partKey(primary)].join('|'), () => placeIn(primary, partOf(primary, region), whole ? centre : null, frame.taken.includes('canton')));
+    // Below a chief, charges are centred on the line a field is divided at
+    // there, not on wherever they could be largest (the maintainer, 30
+    // November 2026, of two triangles in fess counterchanged on quarterly
+    // that lay wholly in the upper quarters). Not where something else (a
+    // base, a group in chief or in base) takes up part of that space.
+    const level = frame.chief && !frame.base && region === frame.mask && !frame.lopsided ? centre[1] : null;
+    const found = remembered(['primary', drawnAs(primary), partKey(primary)].join('|'), () => placeIn(primary, partOf(primary, region), whole || level !== null ? centre : null, frame.taken.includes('canton'), level));
     // (a copy: the remembered placing must not be changed by what follows)
     const placed = found && found.places.length ? { shape: found.shape, places: found.places.map(p => ({ ...p })) } : null;
     if (!placed) Object.assign(entries[pi], { ok: false, picture: BLOB_PICTURE, flipY: false, places: [], coverage: [] });
@@ -1064,12 +1078,30 @@ export function lineShowing(field, layout) {
   for (const i of on) if (covered.has(i)) hidden++;
   return 1 - hidden / on.size;
 }
-// Checky or lozengy mostly hidden (under a pale and a bordure, say) is drawn
-// with pieces half the size, so that enough of them show to be made out (the
-// maintainer, November 2026). Twice as many pieces line up with every
-// ordinary just as the usual six do.
+// DELIBERATE: DO NOT REMOVE WITHOUT THE MAINTAINER'S SAY-SO. Checky or
+// lozengy that is mostly hidden (under a saltire, or a charge and a bordure)
+// is drawn with pieces half the size, so that enough of them show for the
+// pattern to be made out (the maintainer, November 2026). Twice as many
+// pieces line up with every ordinary just as the usual six do.
+// SIX ACROSS IS THE DEFAULT, and twelve only where it is NEEDED (30 November
+// 2026: a user found twelve too small to make out on a small picture; this
+// rule was taken out for that, and the maintainer wanted it back: "that's a
+// good deliberate rule ... maybe just make sure that it's only expanding to
+// 12 when NEEDED"). Needed = less than half the shield shows AND fewer than
+// WHOLE_PIECES whole squares of the usual size are left in sight. (Before
+// that, half the shield being hidden was enough, even with thirty in sight.)
 const FINER = { checky: 12, lozengy: 12 };
-const MOSTLY_HIDDEN = 0.5;
+const MOSTLY_HIDDEN = 0.5, WHOLE_PIECES = 8;
+function needsFiner(division, layout) {
+  if (fieldShowing(layout) >= MOSTLY_HIDDEN) return false;
+  const covered = new Set();
+  for (const e of layout.entries) for (const points of e.coverage || []) for (const i of points) covered.add(i);
+  const pieces = divisionShapes(division, layout.frame).flat().map(p => samplesInside([p])).filter(points => points.length);
+  const full = Math.max(...pieces.map(points => points.length));
+  const whole = pieces.filter(points => points.length >= 0.75 * full &&
+    points.filter(i => !covered.has(i)).length >= 0.85 * points.length);
+  return whole.length < WHOLE_PIECES;
+}
 
 // ---- The field's pattern, chosen to suit the charges ---------------------------------
 // Charges are never moved sideways to find a part of a patterned field they
@@ -1088,7 +1120,7 @@ const FITTED_TO = new Set(['chief', 'bordure', 'orle']);
 function fieldVariant(field, groups, layout) {
   const options = field && field.type === 'divided' ? DIVISION_VARIANTS[field.division] : null;
   if (!options || field.parts.some(p => p.type !== 'plain' || p.tincture === null)) return null;
-  if (FINER[field.division] && groups.length && fieldShowing(layout) < MOSTLY_HIDDEN) return FINER[field.division];
+  if (FINER[field.division] && groups.length && needsFiner(field.division, layout)) return FINER[field.division];
   if (groups.some(g => g.kind === 'ordinary' && !FITTED_TO.has(g.ordinary))) return null;
   const tone = t => TINCTURES[t].tone;
   const charges = groups.map((g, i) => ({ g, e: layout.entries[i] }))
