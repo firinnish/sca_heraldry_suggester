@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xl="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" version="1.1" viewBox="40.5 63 283.5 292.5" width="283.5" height="292.5">
+  <defs>
+    <clipPath id="artboard_clip_path">
+      <path d="M 40.5 63 L 324 63 L 324 344.42 L 307.89 355.5 L 40.5 355.5 Z"/>
+    </clipPath>
+  </defs>
+  <g id="Cross_Fourchy_(2)" stroke-opacity="1" stroke="none" stroke-dasharray="none" fill="none" fill-opacity="1">
+    <title>Cross Fourchy (2)</title>
+    <g id="Cross_Fourchy_(2)_Art" clip-path="url(#artboard_clip_path)">
+      <title>Art</title>
+      <g id="Graphic_140">
+        <path d="M 197.02 135.32 L 228.58 78.36 L 204.93 65.25 L 182.25 106.16 L 159.57 65.25 L 135.92 78.36 L 167.48 135.32 L 167.48 194.48 L 112.86 194.48 L 55.91 162.92 L 42.79 186.57 L 83.7 209.25 L 42.79 231.93 L 55.91 255.58 L 112.86 224.02 L 167.48 224.02 L 167.48 283.18 L 135.92 340.14 L 159.57 353.25 L 182.25 312.34 L 204.93 353.25 L 228.58 340.14 L 197.02 283.18 L 197.02 224.02 L 251.64 224.02 L 308.59 255.58 L 321.71 231.93 L 280.8 209.25 L 321.71 186.57 L 308.59 162.92 L 251.64 194.48 L 197.02 194.48 Z" fill="#ffffff"/>
+        <path d="M 197.02 135.32 L 228.58 78.36 L 204.93 65.25 L 182.25 106.16 L 159.57 65.25 L 135.92 78.36 L 167.48 135.32 L 167.48 194.48 L 112.86 194.48 L 55.91 162.92 L 42.79 186.57 L 83.7 209.25 L 42.79 231.93 L 55.91 255.58 L 112.86 224.02 L 167.48 224.02 L 167.48 283.18 L 135.92 340.14 L 159.57 353.25 L 182.25 312.34 L 204.93 353.25 L 228.58 340.14 L 197.02 283.18 L 197.02 224.02 L 251.64 224.02 L 308.59 255.58 L 321.71 231.93 L 280.8 209.25 L 321.71 186.57 L 308.59 162.92 L 251.64 194.48 L 197.02 194.48 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+      </g>
+    </g>
+  </g>
+</svg>

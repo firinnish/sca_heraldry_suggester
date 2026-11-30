@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xl="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" version="1.1" viewBox="40.5 76.5 283.5 265.5" width="283.5" height="265.5">
+  <defs>
+    <clipPath id="artboard_clip_path">
+      <path d="M 40.5 76.5 L 324 76.5 L 324 331.94 L 307.89 342 L 40.5 342 Z"/>
+    </clipPath>
+  </defs>
+  <g id="Mullet_(of_5_Points,_3)" stroke-opacity="1" stroke="none" stroke-dasharray="none" fill="none" fill-opacity="1">
+    <title>Mullet (of 5 Points, 3)</title>
+    <g id="Mullet_(of_5_Points,_3)_Art" clip-path="url(#artboard_clip_path)">
+      <title>Art</title>
+      <g id="Graphic_113">
+        <path d="M 182.25 81 L 156.86 188.82 L 46.93 158.38 L 141.17 227.9 L 92.92 337.5 L 182.25 257.74 L 271.58 337.5 L 223.33 227.9 L 317.57 158.38 L 207.64 188.82 Z" fill="#ffffff"/>
+        <path d="M 182.4 80.36 L 156.84 189.11 M 157.85 188.94 L 46.33 158.29 M 46.72 158.22 L 142.07 227.84 M 141.78 227.11 L 93.11 338.27 M 92.95 338 L 182.95 256.84 M 182.08 256.95 L 271.48 337.34 M 271.44 337.75 L 222.78 227.12 M 222.67 228.33 L 317.91 158.3 M 317.98 158.52 L 206.82 188.97 M 207.41 189.35 L 182.05 80.15 M 182.58 80.25 L 157.08 188.57 M 157.94 188.93 L 47.22 158.39 M 46.87 158.06 L 141.81 227.28 M 141.97 227.01 L 93.55 337.45 M 93 337.8 L 182.55 257.11 M 182.22 256.81 L 271.28 336.83 M 271.48 337.66 L 223.23 227.88 M 222.79 228.19 L 317.48 158.5 M 318.14 158.51 L 207.44 188.78 M 207.44 189.25 L 182.29 80.89" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      </g>
+    </g>
+  </g>
+</svg>

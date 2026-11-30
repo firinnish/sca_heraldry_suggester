@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xl="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" version="1.1" viewBox="45 67.5 274.5 283.5" width="274.5" height="283.5">
+  <defs>
+    <clipPath id="artboard_clip_path">
+      <path d="M 45 67.5 L 319.5 67.5 L 319.5 340.26 L 303.9 351 L 45 351 Z"/>
+    </clipPath>
+  </defs>
+  <g id="Cross_Potent_(3)" stroke-opacity="1" stroke="none" stroke-dasharray="none" fill="none" fill-opacity="1">
+    <title>Cross Potent (3)</title>
+    <g id="Cross_Potent_(3)_Art" clip-path="url(#artboard_clip_path)">
+      <title>Art</title>
+      <g id="Graphic_113">
+        <path d="M 294.92 199.01 L 192.49 199.01 L 192.49 92.49 L 262.14 92.49 L 262.14 72 L 102.36 72 L 102.36 92.49 L 172.01 92.49 L 172.01 199.01 L 69.58 199.01 L 69.58 129.36 L 49.1 129.36 L 49.1 199.01 L 49.1 219.49 L 49.1 289.14 L 69.58 289.14 L 69.58 219.49 L 172.01 219.49 L 172.01 326.01 L 102.36 326.01 L 102.36 346.5 L 262.14 346.5 L 262.14 326.01 L 192.49 326.01 L 192.49 219.49 L 294.92 219.49 L 294.92 289.14 L 315.4 289.14 L 315.4 219.49 L 315.4 199.01 L 315.4 129.36 L 294.92 129.36 Z" fill="#ffffff"/>
+        <path d="M 294.92 199.01 L 192.49 199.01 L 192.49 92.49 L 262.14 92.49 L 262.14 72 L 102.36 72 L 102.36 92.49 L 172.01 92.49 L 172.01 199.01 L 69.58 199.01 L 69.58 129.36 L 49.1 129.36 L 49.1 199.01 L 49.1 219.49 L 49.1 289.14 L 69.58 289.14 L 69.58 219.49 L 172.01 219.49 L 172.01 326.01 L 102.36 326.01 L 102.36 346.5 L 262.14 346.5 L 262.14 326.01 L 192.49 326.01 L 192.49 219.49 L 294.92 219.49 L 294.92 289.14 L 315.4 289.14 L 315.4 219.49 L 315.4 199.01 L 315.4 129.36 L 294.92 129.36 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      </g>
+    </g>
+  </g>
+</svg>

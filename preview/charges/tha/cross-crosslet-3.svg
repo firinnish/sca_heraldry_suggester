@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xl="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" version="1.1" viewBox="31.5 58.5 301.5 301.5" width="301.5" height="301.5">
+  <defs>
+    <clipPath id="artboard_clip_path">
+      <path d="M 31.5 58.5 L 333 58.5 L 333 348.58 L 315.87 360 L 31.5 360 Z"/>
+    </clipPath>
+  </defs>
+  <g id="Cross_Crosslet_(3)" stroke-opacity="1" stroke="none" stroke-dasharray="none" fill="none" fill-opacity="1">
+    <title>Cross Crosslet (3)</title>
+    <g id="Cross_Crosslet_(3)_Art" clip-path="url(#artboard_clip_path)">
+      <title>Art</title>
+      <g id="Graphic_68">
+        <rect x="331.59" y="63" width="234" height="234" id="path"/>
+        <clipPath id="clip_path">
+          <use xl:href="#path"/>
+        </clipPath>
+        <g clip-path="url(#clip_path)">
+          <image xl:href="image388.pdf" width="290" height="290" transform="matrix(.8 0 0 .7986348 332.59 64.2)"/>
+        </g>
+      </g>
+      <g id="Graphic_72">
+        <rect x="325.41" y="353.25" width="108.28" height="108.28" id="path_2"/>
+        <clipPath id="clip_path_2">
+          <use xl:href="#path_2"/>
+        </clipPath>
+        <g clip-path="url(#clip_path_2)">
+          <image xl:href="image388.pdf" width="290" height="290" transform="matrix(.37 0 0 .36956057 325.9 353.8)"/>
+        </g>
+      </g>
+      <g id="Group_129">
+        <title>g8</title>
+        <g id="Group_130">
+          <title>shape1-1</title>
+          <g id="Graphic_131">
+            <title>path15</title>
+            <path d="M 106.3 228.9 L 162.6 228.9 L 162.6 285.21 L 131.16 285.21 L 131.16 322.84 L 162.6 322.84 L 162.6 355.5 L 201.9 355.5 L 201.9 322.84 L 233.34 322.84 L 233.34 285.21 L 201.9 285.21 L 201.9 228.9 L 258.21 228.9 L 258.21 260.34 L 295.84 260.34 L 295.84 228.9 L 328.5 228.9 L 328.5 189.6 L 295.84 189.6 L 295.84 158.16 L 258.21 158.16 L 258.21 189.6 L 201.9 189.6 L 201.9 133.3 L 233.34 133.3 L 233.34 95.66 L 201.9 95.66 L 201.9 63 L 162.6 63 L 162.6 95.66 L 131.16 95.66 L 131.16 133.3 L 162.6 133.3 L 162.6 189.6 L 106.3 189.6 L 106.3 158.16 L 68.66 158.16 L 68.66 189.6 L 36 189.6 L 36 228.9 L 68.66 228.9 L 68.66 260.34 L 106.3 260.34 Z" fill="#ffffff"/>
+            <path d="M 106.3 228.9 L 162.6 228.9 L 162.6 285.21 L 131.16 285.21 L 131.16 322.84 L 162.6 322.84 L 162.6 355.5 L 201.9 355.5 L 201.9 322.84 L 233.34 322.84 L 233.34 285.21 L 201.9 285.21 L 201.9 228.9 L 258.21 228.9 L 258.21 260.34 L 295.84 260.34 L 295.84 228.9 L 328.5 228.9 L 328.5 189.6 L 295.84 189.6 L 295.84 158.16 L 258.21 158.16 L 258.21 189.6 L 201.9 189.6 L 201.9 133.3 L 233.34 133.3 L 233.34 95.66 L 201.9 95.66 L 201.9 63 L 162.6 63 L 162.6 95.66 L 131.16 95.66 L 131.16 133.3 L 162.6 133.3 L 162.6 189.6 L 106.3 189.6 L 106.3 158.16 L 68.66 158.16 L 68.66 189.6 L 36 189.6 L 36 228.9 L 68.66 228.9 L 68.66 260.34 L 106.3 260.34 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

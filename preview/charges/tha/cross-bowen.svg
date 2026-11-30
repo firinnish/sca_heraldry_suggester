@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xl="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" version="1.1" viewBox="39 66.5 286 286" width="286" height="286">
+  <defs>
+    <clipPath id="artboard_clip_path">
+      <path d="M 39 66.5 L 325 66.5 L 325 352.5 L 39 352.5 Z"/>
+    </clipPath>
+  </defs>
+  <g id="Cross,_Bowen" stroke-opacity="1" stroke="none" stroke-dasharray="none" fill="none" fill-opacity="1">
+    <title>Cross, Bowen</title>
+    <g id="Cross,_Bowen_Layer_2" clip-path="url(#artboard_clip_path)">
+      <title>Layer 2</title>
+      <g id="Group_93">
+        <g id="Group_94">
+          <title>group1-1</title>
+          <g id="Group_101">
+            <title>shape3-2</title>
+            <g id="Graphic_102">
+              <path d="M 269.65 263 L 323.62 209.15 L 269.84 155.38 L 182.07 243.15 L 197.43 258.51 L 269.85 186.09 L 292.92 209.16 L 269.72 232.35 L 246.9 209.43 L 231.31 224.78 Z" fill="#ffffff"/>
+              <path d="M 269.65 263 L 323.62 209.15 L 269.84 155.38 L 182.07 243.15 L 197.43 258.51 L 269.85 186.09 L 292.92 209.16 L 269.72 232.35 L 246.9 209.43 L 231.31 224.78 Z" stroke="black" stroke-linecap="butt" stroke-linejoin="round" stroke-width="2"/>
+            </g>
+          </g>
+          <g id="Group_99">
+            <title>shape12-4</title>
+            <g id="Graphic_100">
+              <path d="M 128.8 297.03 L 182.63 351 L 182.64 350.99 L 182.66 351 L 236.42 297.22 L 148.65 209.45 L 133.29 224.81 L 205.71 297.23 L 182.64 320.29 L 159.45 297.1 L 182.37 274.27 L 167.03 258.68 Z" fill="#ffffff"/>
+              <path d="M 128.8 297.03 L 182.63 351 L 182.64 350.99 L 182.66 351 L 236.42 297.22 L 148.65 209.45 L 133.29 224.81 L 205.71 297.23 L 182.64 320.29 L 159.45 297.1 L 182.37 274.27 L 167.03 258.68 Z" stroke="black" stroke-linecap="butt" stroke-linejoin="round" stroke-width="2"/>
+            </g>
+          </g>
+          <g id="Group_97">
+            <title>shape13-6</title>
+            <g id="Graphic_98">
+              <path d="M 94.85 155.88 L 40.88 209.72 L 40.88 209.72 L 40.88 209.74 L 94.39 263.25 L 94.39 263.25 L 94.66 263.51 L 182.43 175.73 L 167.07 160.38 L 94.65 232.79 L 71.58 209.72 L 94.78 186.53 L 117.6 209.46 L 133.19 194.11 Z" fill="#ffffff"/>
+              <path d="M 94.85 155.88 L 40.88 209.72 L 40.88 209.72 L 40.88 209.74 L 94.39 263.25 L 94.39 263.25 L 94.66 263.51 L 182.43 175.73 L 167.07 160.38 L 94.65 232.79 L 71.58 209.72 L 94.78 186.53 L 117.6 209.46 L 133.19 194.11 Z" stroke="black" stroke-linecap="butt" stroke-linejoin="round" stroke-width="2"/>
+            </g>
+          </g>
+          <g id="Group_95">
+            <title>shape2-8</title>
+            <g id="Graphic_96">
+              <path d="M 235.7 121.86 L 181.84 67.88 L 128.08 121.67 L 215.85 209.44 L 231.21 194.07 L 158.79 121.66 L 181.86 98.59 L 205.05 121.79 L 182.13 144.61 L 197.47 160.2 Z" fill="#ffffff"/>
+              <path d="M 235.7 121.86 L 181.84 67.88 L 128.08 121.67 L 215.85 209.44 L 231.21 194.07 L 158.79 121.66 L 181.86 98.59 L 205.05 121.79 L 182.13 144.61 L 197.47 160.2 Z" stroke="black" stroke-linecap="butt" stroke-linejoin="round" stroke-width="2"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

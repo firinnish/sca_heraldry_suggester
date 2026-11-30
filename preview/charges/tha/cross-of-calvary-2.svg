@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xl="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" version="1.1" viewBox="40.5 85.5 144 306" width="144" height="306">
+  <defs>
+    <clipPath id="artboard_clip_path">
+      <path d="M 40.5 85.5 L 184.5 85.5 L 184.5 391.5 L 40.5 391.5 Z"/>
+    </clipPath>
+  </defs>
+  <g id="Cross_Of_Calvary_(2)" stroke-opacity="1" stroke="none" stroke-dasharray="none" fill="none" fill-opacity="1">
+    <title>Cross Of Calvary (2)</title>
+    <g id="Cross_Of_Calvary_(2)_Art" clip-path="url(#artboard_clip_path)">
+      <title>Art</title>
+      <g id="Group_766">
+        <g id="Graphic_770">
+          <path d="M 92.78 163.83 L 92.78 318.81 L 132.22 318.81 L 132.22 163.83 L 170.26 163.83 L 170.26 124.38 L 132.22 124.38 L 132.22 87.75 L 92.78 87.75 L 92.78 124.38 L 54.74 124.38 L 54.74 163.83 Z" fill="#ffffff"/>
+          <path d="M 92.78 163.83 L 92.78 318.81 L 132.22 318.81 L 132.22 163.83 L 170.26 163.83 L 170.26 124.38 L 132.22 124.38 L 132.22 87.75 L 92.78 87.75 L 92.78 124.38 L 54.74 124.38 L 54.74 163.83 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </g>
+        <g id="Graphic_769">
+          <rect x="74.46" y="318.81" width="76.08" height="23.48" fill="#ffffff"/>
+          <rect x="74.46" y="318.81" width="76.08" height="23.48" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </g>
+        <g id="Graphic_768">
+          <rect x="60.37" y="342.29" width="104.26" height="23.48" fill="#ffffff"/>
+          <rect x="60.37" y="342.29" width="104.26" height="23.48" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </g>
+        <g id="Graphic_767">
+          <rect x="43.46" y="365.77" width="138.07" height="23.48" fill="#ffffff"/>
+          <rect x="43.46" y="365.77" width="138.07" height="23.48" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

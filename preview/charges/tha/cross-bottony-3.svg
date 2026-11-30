@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xl="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" version="1.1" viewBox="33.75 60.75 297 297" width="297" height="297">
+  <defs>
+    <clipPath id="artboard_clip_path">
+      <path d="M 33.75 60.75 L 330.75 60.75 L 330.75 249.75 L 253.07 357.75 L 33.75 357.75 Z"/>
+    </clipPath>
+  </defs>
+  <g id="Cross_Bottony_(3)" stroke-opacity="1" stroke="none" stroke-dasharray="none" fill="none" fill-opacity="1">
+    <title>Cross Bottony (3)</title>
+    <g id="Cross_Bottony_(3)_Art" clip-path="url(#artboard_clip_path)">
+      <title>Art</title>
+      <g id="Group_122">
+        <g id="Graphic_121">
+          <rect x="167.58" y="90.41" width="29.25" height="237.68" fill="#ffffff"/>
+          <rect x="167.58" y="90.41" width="29.25" height="237.68" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Graphic_120">
+          <circle cx="211.83" cy="105.49" r="18.99" fill="#ffffff"/>
+          <circle cx="211.83" cy="105.49" r="18.99" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Graphic_119">
+          <circle cx="152.58" cy="105.49" r="18.99" fill="#ffffff"/>
+          <circle cx="152.58" cy="105.49" r="18.99" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Graphic_118">
+          <circle cx="211.68" cy="313.01" r="18.99" fill="#ffffff"/>
+          <circle cx="211.68" cy="313.01" r="18.99" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Graphic_117">
+          <circle cx="152.43" cy="313.01" r="18.99" fill="#ffffff"/>
+          <circle cx="152.43" cy="313.01" r="18.99" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Graphic_116">
+          <circle cx="78.49" cy="179.67" r="18.99" fill="#ffffff"/>
+          <circle cx="78.49" cy="179.67" r="18.99" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Graphic_115">
+          <circle cx="78.49" cy="238.93" r="18.99" fill="#ffffff"/>
+          <circle cx="78.49" cy="238.93" r="18.99" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Graphic_114">
+          <circle cx="286.01" cy="179.82" r="18.99" fill="#ffffff"/>
+          <circle cx="286.01" cy="179.82" r="18.99" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Graphic_113">
+          <circle cx="286.01" cy="239.07" r="18.99" fill="#ffffff"/>
+          <circle cx="286.01" cy="239.07" r="18.99" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Graphic_112">
+          <path d="M 167.43 224.07 L 167.43 324.38 C 161.23 331.85 161.63 342.94 168.63 349.94 C 176.04 357.35 188.07 357.35 195.49 349.94 C 202.48 342.94 202.88 331.85 196.68 324.38 L 196.68 224.07 L 297.38 224.07 C 304.85 230.27 315.94 229.87 322.94 222.87 C 330.35 215.46 330.35 203.43 322.94 196.01 C 315.94 189.02 304.85 188.62 297.38 194.82 L 196.68 194.82 L 196.68 94.29 C 203.03 86.83 202.68 75.61 195.63 68.56 C 188.22 61.15 176.19 61.15 168.77 68.56 C 161.83 75.5 161.39 86.48 167.43 93.94 L 167.43 194.82 L 67.29 194.82 C 59.83 188.47 48.61 188.82 41.56 195.87 C 34.15 203.28 34.15 215.31 41.56 222.73 C 48.5 229.67 59.48 230.11 66.94 224.07 Z" fill="#ffffff"/>
+          <path d="M 167.43 224.07 L 167.43 324.38 C 161.23 331.85 161.63 342.94 168.63 349.94 C 176.04 357.35 188.07 357.35 195.49 349.94 C 202.48 342.94 202.88 331.85 196.68 324.38 L 196.68 224.07 L 297.38 224.07 C 304.85 230.27 315.94 229.87 322.94 222.87 C 330.35 215.46 330.35 203.43 322.94 196.01 C 315.94 189.02 304.85 188.62 297.38 194.82 L 196.68 194.82 L 196.68 94.29 C 203.03 86.83 202.68 75.61 195.63 68.56 C 188.22 61.15 176.19 61.15 168.77 68.56 C 161.83 75.5 161.39 86.48 167.43 93.94 L 167.43 194.82 L 67.29 194.82 C 59.83 188.47 48.61 188.82 41.56 195.87 C 34.15 203.28 34.15 215.31 41.56 222.73 C 48.5 229.67 59.48 230.11 66.94 224.07 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

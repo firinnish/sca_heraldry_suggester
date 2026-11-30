@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xl="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" version="1.1" viewBox="49.75 60.8 265 297" width="265" height="297">
+  <defs>
+    <clipPath id="artboard_clip_path">
+      <path d="M 49.75 60.8 L 314.75 60.8 L 314.75 357.8 L 49.75 357.8 Z"/>
+    </clipPath>
+  </defs>
+  <g id="Cross,_Tau_(2)" stroke-opacity="1" stroke="none" stroke-dasharray="none" fill="none" fill-opacity="1">
+    <title>Cross, Tau (2)</title>
+    <g id="Cross,_Tau_(2)_Layer_2" clip-path="url(#artboard_clip_path)">
+      <title>Layer 2</title>
+      <g id="Graphic_15">
+        <path d="M 312.4 63.09 C 297.44 93.6 243.79 114.99 182.25 114.99 C 120.71 114.99 67.06 93.6 52.1 63.09 L 52.1 198.48 C 64.38 173.43 103.14 154.04 152.39 148.29 L 152.39 292.5 C 153 310.75 125.3 346.41 106.24 355.5 L 258.25 355.5 C 239.19 346.4 211.5 310.5 212.11 292.5 L 212.11 148.29 C 261.36 154.04 300.12 173.43 312.4 198.48 Z" fill="#ffffff"/>
+        <path d="M 312.4 63.09 C 297.44 93.6 243.79 114.99 182.25 114.99 C 120.71 114.99 67.06 93.6 52.1 63.09 L 52.1 198.48 C 64.38 173.43 103.14 154.04 152.39 148.29 L 152.39 292.5 C 153 310.75 125.3 346.41 106.24 355.5 L 258.25 355.5 C 239.19 346.4 211.5 310.5 212.11 292.5 L 212.11 148.29 C 261.36 154.04 300.12 173.43 312.4 198.48 Z" stroke="black" stroke-linecap="butt" stroke-linejoin="round" stroke-width="2"/>
+      </g>
+    </g>
+  </g>
+</svg>

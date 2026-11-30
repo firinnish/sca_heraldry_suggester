@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xl="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" version="1.1" viewBox="36 60.75 292.5 281.25" width="292.5" height="281.25">
+  <defs>
+    <clipPath id="artboard_clip_path">
+      <path d="M 36 60.75 L 328.5 60.75 L 328.5 342 L 36 342 Z"/>
+    </clipPath>
+  </defs>
+  <g id="Mullet_(of_5_Points,_2)" stroke-opacity="1" stroke="none" stroke-dasharray="none" fill="none" fill-opacity="1">
+    <title>Mullet (of 5 Points, 2)</title>
+    <g id="Mullet_(of_5_Points,_2)_Layer_2" clip-path="url(#artboard_clip_path)">
+      <title>Layer 2</title>
+      <g id="Group_50">
+        <g id="Group_41">
+          <g id="Graphic_40">
+            <path d="M 182.25 63.46 L 210.17 176.48 L 326.25 168.12 L 227.43 229.6 L 271.25 337.45 L 182.25 262.43 L 93.25 337.45 L 137.07 229.6 L 38.25 168.12 L 154.33 176.48 Z" fill="#ffffff"/>
+            <path d="M 182.25 63.46 L 210.17 176.48 L 326.25 168.12 L 227.43 229.6 L 271.25 337.45 L 182.25 262.43 L 93.25 337.45 L 137.07 229.6 L 38.25 168.12 L 154.33 176.48 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+          </g>
+          <g id="Line_26">
+            <line x1="182.11" y1="63.46" x2="182.11" y2="215.06" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+          </g>
+          <g id="Line_30">
+            <line x1="326.25" y1="167.98" x2="182.07" y2="214.82" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+          </g>
+          <g id="Line_33">
+            <line x1="271.39" y1="337.36" x2="182.28" y2="214.72" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+          </g>
+          <g id="Line_36">
+            <line x1="93.35" y1="337.53" x2="182.45" y2="214.89" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+          </g>
+          <g id="Line_39">
+            <line x1="38.16" y1="168.25" x2="182.34" y2="215.1" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+          </g>
+        </g>
+        <g id="Group_49">
+          <g id="Line_47">
+            <line x1="209.51" y1="177.32" x2="182.19" y2="214.93" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+          </g>
+          <g id="Line_46">
+            <line x1="226.43" y1="229.22" x2="182.22" y2="214.86" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+          </g>
+          <g id="Line_45">
+            <line x1="182.29" y1="261.35" x2="182.29" y2="214.87" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+          </g>
+          <g id="Line_44">
+            <line x1="138.1" y1="229.31" x2="182.3" y2="214.95" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+          </g>
+          <g id="Line_43">
+            <line x1="154.92" y1="177.38" x2="182.24" y2="214.98" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -558,12 +558,12 @@ Read README.md for the layout and ROADMAP.md for what is built and what is next.
   "save as png" and "save as png (outlines only)" (under the search button)
   save the shield shown top right through `core/export.js`. All three
   labels are the maintainer's words.
-- The maintainer cannot easily run a local server (python is not on their
-  terminal's PATH). To let them try unmerged work, commit it to a branch and
-  put a copy in a `preview/` folder on `main` (core, apps/search, charges,
-  tests, and data/taxonomy.csv), which GitHub Pages serves at
-  `.../preview/apps/search/`. Delete
-  the folder when the branch is merged.
+- The maintainer tries work on a PREVIEW page, not on a local server (theirs
+  stops overnight). Leave the real files uncommitted, run
+  `python tools/make_preview.py` (it copies both this site and the forannan.com
+  walkthrough into `preview/` folders), and push ONLY `preview/`. They do not
+  need to approve a push of the preview. When they approve: `--remove`, and
+  commit the real files with the removal. Preview addresses are in that file.
 
 ## How the O&A indexes things (verified, do not guess)
 - `data/mycat.txt` is the official category list; `data/oanda.db` is the whole
@@ -759,3 +759,8 @@ Read README.md for the layout and ROADMAP.md for what is built and what is next.
   O&A category in charges.csv may carry features (`BIRD:raven`, `DOLPHIN:natural`),
   read from real records. Left out: pelicans in their piety or vulning
   (the maintainer must say), anything marked a Step From Core Practice.
+- RESERVED CHARGES (`restrictedTo` in the page) come from Table 2 of the College
+  of Arms' Glossary, https://heraldry.sca.org/coagloss.html. Table 3 there lists
+  charges nobody may register (cross gurgity, "gunsight" cross, hangman's
+  noose...): do not bring those in. Not warned about yet: what depends on how
+  charges are arranged (three swords in pall, two trumpets in saltire).

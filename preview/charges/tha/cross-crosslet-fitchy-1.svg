@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xl="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" version="1.1" viewBox="49.5 60.75 265.5 353.25" width="265.5" height="353.25">
+  <defs>
+    <clipPath id="artboard_clip_path">
+      <path d="M 49.5 60.75 L 315 60.75 L 315 414 L 49.5 414 Z"/>
+    </clipPath>
+  </defs>
+  <g id="Cross_Crosslet_Fitchy_(1)" stroke-opacity="1" stroke="none" stroke-dasharray="none" fill="none" fill-opacity="1">
+    <title>Cross Crosslet Fitchy (1)</title>
+    <g id="Cross_Crosslet_Fitchy_(1)_Layer_2" clip-path="url(#artboard_clip_path)">
+      <title>Layer 2</title>
+      <g id="Graphic_12">
+        <rect x="296.54" y="402.9" width="76.75" height="92.1" id="path"/>
+        <clipPath id="clip_path">
+          <use xl:href="#path"/>
+        </clipPath>
+        <g clip-path="url(#clip_path)">
+          <image xl:href="image44.pdf" width="260" height="354" transform="translate(301.11 402.93) scale(.26)"/>
+        </g>
+      </g>
+      <g id="Group_3">
+        <g id="Group_4">
+          <title>shape1-1</title>
+          <g id="Graphic_5">
+            <path d="M 164.99 341.26 L 165 341.26 C 167.6 365.79 173.4 389.86 182.26 412.87 C 190.59 389.7 196.37 365.69 199.51 341.26 L 199.56 341.26 L 199.56 207.72 L 249.03 207.72 L 249.03 235.37 L 282.11 235.37 L 282.11 207.72 L 310.83 207.72 L 310.83 173.18 L 282.11 173.18 L 282.11 145.53 L 249.03 145.53 L 249.03 173.18 L 199.52 173.18 L 199.52 123.68 L 227.17 123.68 L 227.17 90.59 L 199.52 90.59 L 199.52 61.87 L 164.98 61.87 L 164.98 90.59 L 137.33 90.59 L 137.33 123.68 L 164.98 123.68 L 164.98 173.18 L 115.48 173.18 L 115.48 145.53 L 82.39 145.53 L 82.39 173.18 L 53.67 173.18 L 53.67 207.72 L 82.39 207.72 L 82.39 235.37 L 115.48 235.37 L 115.48 207.72 L 164.98 207.72 Z" fill="#ffffff"/>
+            <path d="M 164.99 341.26 L 165 341.26 C 167.6 365.79 173.4 389.86 182.26 412.87 C 190.59 389.7 196.37 365.69 199.51 341.26 L 199.56 341.26 L 199.56 207.72 L 249.03 207.72 L 249.03 235.37 L 282.11 235.37 L 282.11 207.72 L 310.83 207.72 L 310.83 173.18 L 282.11 173.18 L 282.11 145.53 L 249.03 145.53 L 249.03 173.18 L 199.52 173.18 L 199.52 123.68 L 227.17 123.68 L 227.17 90.59 L 199.52 90.59 L 199.52 61.87 L 164.98 61.87 L 164.98 90.59 L 137.33 90.59 L 137.33 123.68 L 164.98 123.68 L 164.98 173.18 L 115.48 173.18 L 115.48 145.53 L 82.39 145.53 L 82.39 173.18 L 53.67 173.18 L 53.67 207.72 L 82.39 207.72 L 82.39 235.37 L 115.48 235.37 L 115.48 207.72 L 164.98 207.72 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

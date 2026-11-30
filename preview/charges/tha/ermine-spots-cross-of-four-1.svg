@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xl="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" version="1.1" viewBox="35.54 60.96 294.31 295.69" width="294.31" height="295.69">
+  <defs>
+    <clipPath id="artboard_clip_path">
+      <path d="M 35.54 60.96 L 329.85 60.96 L 329.85 356.65 L 35.54 356.65 Z"/>
+    </clipPath>
+  </defs>
+  <g id="Ermine_Spots,_Cross_Of_Four_(1)" stroke-opacity="1" stroke="none" stroke-dasharray="none" fill="none" fill-opacity="1">
+    <title>Ermine Spots, Cross Of Four (1)</title>
+    <g id="Ermine_Spots,_Cross_Of_Four_(1)_Layer_2" clip-path="url(#artboard_clip_path)">
+      <title>Layer 2</title>
+      <g id="Group_124">
+        <g id="Graphic_134">
+          <circle cx="206.36" cy="232.88" r="8.32" fill="#ffffff"/>
+          <circle cx="206.36" cy="232.88" r="8.32" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Graphic_133">
+          <circle cx="158.8" cy="232.88" r="8.32" fill="#ffffff"/>
+          <circle cx="158.8" cy="232.88" r="8.32" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Graphic_132">
+          <circle cx="206.4" cy="184.58" r="8.32" fill="#ffffff"/>
+          <circle cx="206.4" cy="184.58" r="8.32" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Graphic_131">
+          <circle cx="158.85" cy="184.58" r="8.32" fill="#ffffff"/>
+          <circle cx="158.85" cy="184.58" r="8.32" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Graphic_130">
+          <circle cx="182.72" cy="208.81" r="8.32" fill="#ffffff"/>
+          <circle cx="182.72" cy="208.81" r="8.32" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Graphic_129">
+          <path d="M 182.71 179.87 C 190.39 122.72 225.56 76.45 225.56 76.45 L 195.77 84.58 L 182.67 63 L 169.67 84.67 L 139.88 76.56 C 139.88 76.56 175.09 122.31 182.71 179.87 Z" fill="#ffffff"/>
+          <path d="M 182.71 179.87 C 190.39 122.72 225.56 76.45 225.56 76.45 L 195.77 84.58 L 182.67 63 L 169.67 84.67 L 139.88 76.56 C 139.88 76.56 175.09 122.31 182.71 179.87 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Graphic_128">
+          <path d="M 182.71 237.75 C 190.39 294.89 225.56 341.16 225.56 341.16 L 195.77 333.04 L 182.67 354.62 L 169.67 332.95 L 139.88 341.06 C 139.88 341.06 175.09 295.31 182.71 237.75 Z" fill="#ffffff"/>
+          <path d="M 182.71 237.75 C 190.39 294.89 225.56 341.16 225.56 341.16 L 195.77 333.04 L 182.67 354.62 L 169.67 332.95 L 139.88 341.06 C 139.88 341.06 175.09 295.31 182.71 237.75 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Graphic_127">
+          <circle cx="182.69" cy="208.78" r="8.32" fill="#ffffff"/>
+          <circle cx="182.69" cy="208.78" r="8.32" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Graphic_126">
+          <path d="M 153.75 208.79 C 96.61 201.11 50.34 165.94 50.34 165.94 L 58.46 195.73 L 36.88 208.83 L 58.55 221.83 L 50.44 251.62 C 50.44 251.62 96.19 216.41 153.75 208.79 Z" fill="#ffffff"/>
+          <path d="M 153.75 208.79 C 96.61 201.11 50.34 165.94 50.34 165.94 L 58.46 195.73 L 36.88 208.83 L 58.55 221.83 L 50.44 251.62 C 50.44 251.62 96.19 216.41 153.75 208.79 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Graphic_125">
+          <path d="M 211.63 208.79 C 268.78 201.11 315.05 165.94 315.05 165.94 L 306.92 195.73 L 328.5 208.83 L 306.83 221.83 L 314.94 251.62 C 314.94 251.62 269.19 216.41 211.63 208.79 Z" fill="#ffffff"/>
+          <path d="M 211.63 208.79 C 268.78 201.11 315.05 165.94 315.05 165.94 L 306.92 195.73 L 328.5 208.83 L 306.83 221.83 L 314.94 251.62 C 314.94 251.62 269.19 216.41 211.63 208.79 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

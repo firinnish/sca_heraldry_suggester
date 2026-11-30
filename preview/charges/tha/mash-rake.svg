@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xl="http://www.w3.org/1999/xlink" xmlns:dc="http://purl.org/dc/elements/1.1/" version="1.1" viewBox="73.34 63 79.18 351" width="79.18" height="351">
+  <defs>
+    <clipPath id="artboard_clip_path">
+      <path d="M 73.34 63 L 152.52 63 L 152.52 414 L 73.34 414 Z"/>
+    </clipPath>
+  </defs>
+  <g id="Mash_Rake" stroke="none" stroke-opacity="1" fill-opacity="1" stroke-dasharray="none" fill="none">
+    <title>Mash Rake</title>
+    <g id="Mash_Rake_Layer_2" clip-path="url(#artboard_clip_path)">
+      <title>Layer 2</title>
+      <g id="Group_865">
+        <g id="Graphic_875">
+          <path d="M 86.19 399.26 C 85.7 398.91 85.18 399.49 84.8 401.01 C 84.19 403.46 84.19 407.45 84.8 409.91 C 85.18 411.42 85.7 412 86.19 411.65 L 86.19 411.75 L 139.69 411.75 L 139.69 411.65 C 140.18 412 140.7 411.42 141.08 409.91 C 141.7 407.45 141.7 403.46 141.08 401.01 C 140.7 399.49 140.18 398.91 139.69 399.26 L 139.69 399.16 L 86.19 399.16 Z" fill="#ffffff"/>
+          <path d="M 86.19 399.26 C 85.7 398.91 85.18 399.49 84.8 401.01 C 84.19 403.46 84.19 407.45 84.8 409.91 C 85.18 411.42 85.7 412 86.19 411.65 L 86.19 411.75 L 139.69 411.75 L 139.69 411.65 C 140.18 412 140.7 411.42 141.08 409.91 C 141.7 407.45 141.7 403.46 141.08 401.01 C 140.7 399.49 140.18 398.91 139.69 399.26 L 139.69 399.16 L 86.19 399.16 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        </g>
+        <g id="Graphic_874">
+          <rect x="83.05" y="171.02" width="59.79" height="6.29" fill="#ffffff"/>
+          <rect x="83.05" y="171.02" width="59.79" height="6.29" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        </g>
+        <g id="Graphic_873">
+          <rect x="86.19" y="140.6" width="53.5" height="6.29" fill="#ffffff"/>
+          <rect x="86.19" y="140.6" width="53.5" height="6.29" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        </g>
+        <g id="Graphic_872">
+          <rect x="89.34" y="110.18" width="47.2" height="6.29" fill="#ffffff"/>
+          <rect x="89.34" y="110.18" width="47.2" height="6.29" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        </g>
+        <g id="Graphic_871">
+          <rect x="92.49" y="79.76" width="40.91" height="6.29" fill="#ffffff"/>
+          <rect x="92.49" y="79.76" width="40.91" height="6.29" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        </g>
+        <g id="Graphic_870">
+          <path d="M 85.29 67 L 85.26 66.99 L 74.55 189.42 L 83.95 190.24 L 94.66 67.82 L 94.63 67.81 C 94.82 67.37 94.42 66.85 93.4 66.41 C 91.61 65.64 88.64 65.38 86.75 65.83 C 85.66 66.09 85.17 66.53 85.29 67 Z" fill="#ffffff"/>
+          <path d="M 85.29 67 L 85.26 66.99 L 74.55 189.42 L 83.95 190.24 L 94.66 67.82 L 94.63 67.81 C 94.82 67.37 94.42 66.85 93.4 66.41 C 91.61 65.64 88.64 65.38 86.75 65.83 C 85.66 66.09 85.17 66.53 85.29 67 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        </g>
+        <g id="Graphic_869">
+          <path d="M 76.02 188.43 C 74.13 188.88 74.04 189.88 75.83 190.65 C 77.61 191.42 80.59 191.69 82.48 191.23 C 84.37 190.78 84.45 189.79 82.67 189.01 C 80.89 188.24 77.91 187.98 76.02 188.43" fill="#ffffff"/>
+          <path d="M 76.02 188.43 C 74.13 188.88 74.04 189.88 75.83 190.65 C 77.61 191.42 80.59 191.69 82.48 191.23 C 84.37 190.78 84.45 189.79 82.67 189.01 C 80.89 188.24 77.91 187.98 76.02 188.43" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        </g>
+        <g id="Graphic_868">
+          <path d="M 131.25 67.81 L 131.22 67.81 L 141.92 190.07 L 151.32 189.25 L 140.62 66.99 L 140.59 66.99 C 140.71 66.52 140.22 66.09 139.13 65.83 C 137.24 65.38 134.27 65.64 132.48 66.41 C 131.46 66.85 131.06 67.37 131.25 67.81 Z" fill="#ffffff"/>
+          <path d="M 131.25 67.81 L 131.22 67.81 L 141.92 190.07 L 151.32 189.25 L 140.62 66.99 L 140.59 66.99 C 140.71 66.52 140.22 66.09 139.13 65.83 C 137.24 65.38 134.27 65.64 132.48 66.41 C 131.46 66.85 131.06 67.37 131.25 67.81 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        </g>
+        <g id="Graphic_867">
+          <path d="M 143.2 188.85 C 141.41 189.62 141.5 190.61 143.39 191.06 C 145.28 191.51 148.26 191.25 150.04 190.48 C 151.82 189.71 151.74 188.72 149.85 188.26 C 147.96 187.81 144.98 188.07 143.2 188.85" fill="#ffffff"/>
+          <path d="M 143.2 188.85 C 141.41 189.62 141.5 190.61 143.39 191.06 C 145.28 191.51 148.26 191.25 150.04 190.48 C 151.82 189.71 151.74 188.72 149.85 188.26 C 147.96 187.81 144.98 188.07 143.2 188.85" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        </g>
+        <g id="Graphic_866">
+          <path d="M 108.24 399.16 C 108.12 399.61 108.57 400.08 109.6 400.42 C 111.45 401.04 114.43 401.04 116.28 400.42 C 117.31 400.08 117.76 399.61 117.64 399.16 L 117.66 399.16 L 117.66 67.17 L 117.63 67.17 C 117.78 66.71 117.33 66.23 116.28 65.88 C 114.43 65.27 111.45 65.27 109.6 65.88 C 108.55 66.23 108.1 66.71 108.25 67.17 L 108.25 67.17 L 108.22 67.17 L 108.22 399.16 Z" fill="#ffffff"/>
+          <path d="M 108.24 399.16 C 108.12 399.61 108.57 400.08 109.6 400.42 C 111.45 401.04 114.43 401.04 116.28 400.42 C 117.31 400.08 117.76 399.61 117.64 399.16 L 117.66 399.16 L 117.66 67.17 L 117.63 67.17 C 117.78 66.71 117.33 66.23 116.28 65.88 C 114.43 65.27 111.45 65.27 109.6 65.88 C 108.55 66.23 108.1 66.71 108.25 67.17 L 108.25 67.17 L 108.22 67.17 L 108.22 399.16 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

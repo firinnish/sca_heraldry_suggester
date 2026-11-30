@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xl="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" version="1.1" viewBox="54 60.75 256.5 353.25" width="256.5" height="353.25">
+  <defs>
+    <clipPath id="artboard_clip_path">
+      <path d="M 54 60.75 L 310.5 60.75 L 310.5 414 L 54 414 Z"/>
+    </clipPath>
+  </defs>
+  <g id="Cross_Formy_Fitchy_(1)" stroke-opacity="1" stroke="none" stroke-dasharray="none" fill="none" fill-opacity="1">
+    <title>Cross Formy Fitchy (1)</title>
+    <g id="Cross_Formy_Fitchy_(1)_Layer_2" clip-path="url(#artboard_clip_path)">
+      <title>Layer 2</title>
+      <g id="Graphic_12">
+        <rect x="296.54" y="407.4" width="76.75" height="92.1" id="path"/>
+        <clipPath id="clip_path">
+          <use xl:href="#path"/>
+        </clipPath>
+        <g clip-path="url(#clip_path)">
+          <image xl:href="image53.pdf" width="247" height="349" transform="translate(302.8 408.08) scale(.26)"/>
+        </g>
+      </g>
+      <g id="Group_3">
+        <g id="Group_4">
+          <title>shape18-1</title>
+          <g id="Graphic_5">
+            <path d="M 182.26 410.62 L 206.3 207.9 C 245.04 209.83 280.95 228.8 304.41 259.74 L 304.41 113.75 C 279.54 145.85 241.74 165.27 201.19 166.77 C 202.76 126.22 222.47 88.53 254.85 64.12 L 182.56 64.12 L 181.94 64.12 L 109.65 64.12 C 142.03 88.53 161.74 126.22 163.31 166.77 C 122.76 165.27 84.96 145.85 60.09 113.75 L 60.09 259.74 C 83.55 228.8 119.47 209.82 158.22 207.9 Z" fill="#ffffff"/>
+            <path d="M 182.26 410.62 L 206.3 207.9 C 245.04 209.83 280.95 228.8 304.41 259.74 L 304.41 113.75 C 279.54 145.85 241.74 165.27 201.19 166.77 C 202.76 126.22 222.47 88.53 254.85 64.12 L 182.56 64.12 L 181.94 64.12 L 109.65 64.12 C 142.03 88.53 161.74 126.22 163.31 166.77 C 122.76 165.27 84.96 145.85 60.09 113.75 L 60.09 259.74 C 83.55 228.8 119.47 209.82 158.22 207.9 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

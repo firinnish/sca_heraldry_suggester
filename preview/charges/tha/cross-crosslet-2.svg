@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xl="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" version="1.1" viewBox="33.75 60.75 297 297" width="297" height="297">
+  <defs>
+    <clipPath id="artboard_clip_path">
+      <path d="M 33.75 60.75 L 330.75 60.75 L 330.75 346.5 L 313.88 357.75 L 33.75 357.75 Z"/>
+    </clipPath>
+  </defs>
+  <g id="Cross_Crosslet_(2)" stroke-opacity="1" stroke="none" stroke-dasharray="none" fill="none" fill-opacity="1">
+    <title>Cross Crosslet (2)</title>
+    <g id="Cross_Crosslet_(2)_Art" clip-path="url(#artboard_clip_path)">
+      <title>Art</title>
+      <g id="Graphic_120">
+        <path d="M 269.09 197.82 L 193.68 197.82 L 193.68 122.41 L 230.24 122.41 L 230.24 99.56 L 193.68 99.56 L 193.68 63 L 170.82 63 L 170.82 99.56 L 134.26 99.56 L 134.26 122.41 L 170.82 122.41 L 170.82 197.82 L 95.41 197.82 L 95.41 161.26 L 72.56 161.26 L 72.56 197.82 L 36 197.82 L 36 220.68 L 72.56 220.68 L 72.56 257.24 L 95.41 257.24 L 95.41 220.68 L 170.82 220.68 L 170.82 296.09 L 134.26 296.09 L 134.26 318.94 L 170.82 318.94 L 170.82 355.5 L 193.68 355.5 L 193.68 318.94 L 230.24 318.94 L 230.24 296.09 L 193.68 296.09 L 193.68 220.68 L 269.09 220.68 L 269.09 257.24 L 291.94 257.24 L 291.94 220.68 L 328.5 220.68 L 328.5 197.82 L 291.94 197.82 L 291.94 161.26 L 269.09 161.26 Z" fill="#ffffff"/>
+        <path d="M 269.09 197.82 L 193.68 197.82 L 193.68 122.41 L 230.24 122.41 L 230.24 99.56 L 193.68 99.56 L 193.68 63 L 170.82 63 L 170.82 99.56 L 134.26 99.56 L 134.26 122.41 L 170.82 122.41 L 170.82 197.82 L 95.41 197.82 L 95.41 161.26 L 72.56 161.26 L 72.56 197.82 L 36 197.82 L 36 220.68 L 72.56 220.68 L 72.56 257.24 L 95.41 257.24 L 95.41 220.68 L 170.82 220.68 L 170.82 296.09 L 134.26 296.09 L 134.26 318.94 L 170.82 318.94 L 170.82 355.5 L 193.68 355.5 L 193.68 318.94 L 230.24 318.94 L 230.24 296.09 L 193.68 296.09 L 193.68 220.68 L 269.09 220.68 L 269.09 257.24 L 291.94 257.24 L 291.94 220.68 L 328.5 220.68 L 328.5 197.82 L 291.94 197.82 L 291.94 161.26 L 269.09 161.26 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      </g>
+    </g>
+  </g>
+</svg>

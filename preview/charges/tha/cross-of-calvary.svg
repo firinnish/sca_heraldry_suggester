@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns="http://www.w3.org/2000/svg" xmlns:xl="http://www.w3.org/1999/xlink" version="1.1" viewBox="33.75 61.42 297 295.21" width="297" height="295.21">
+  <defs>
+    <clipPath id="artboard_clip_path">
+      <path d="M 33.75 61.42 L 330.75 61.42 L 330.75 356.62 L 33.75 356.62 Z"/>
+    </clipPath>
+  </defs>
+  <metadata> Produced by OmniGraffle 7.11.5 
+    <dc:date>2021-10-17 01:58:19 +0000</dc:date>
+  </metadata>
+  <g id="Cross_Of_Calvary" stroke-opacity="1" stroke-dasharray="none" fill="none" fill-opacity="1" stroke="none">
+    <title>Cross Of Calvary</title>
+    <g id="Cross_Of_Calvary: Layer 2" clip-path="url(#artboard_clip_path)">
+      <title>Layer 2</title>
+      <g id="Group_3">
+        <g id="Graphic_9">
+          <rect x="114.79" y="263.25" width="134.93" height="30.66" fill="#ffffff"/>
+          <rect x="114.79" y="263.25" width="134.93" height="30.66" stroke="black" stroke-linecap="butt" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Graphic_8">
+          <rect x="77.31" y="293.91" width="209.89" height="30.66" fill="#ffffff"/>
+          <rect x="77.31" y="293.91" width="209.89" height="30.66" stroke="black" stroke-linecap="butt" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Graphic_7">
+          <rect x="36.7" y="324.57" width="291.09" height="30.66" fill="#ffffff"/>
+          <rect x="36.7" y="324.57" width="291.09" height="30.66" stroke="black" stroke-linecap="butt" stroke-linejoin="round" stroke-width="2"/>
+        </g>
+        <g id="Group_4">
+          <title>g8</title>
+          <g id="Group_5">
+            <title>shape5-1</title>
+            <g id="Graphic_6">
+              <title>path15</title>
+              <path d="M 198.67 143.52 L 251 143.52 L 251 110.66 L 198.67 110.66 L 198.67 63 L 165.83 63 L 165.83 110.66 L 113.5 110.66 L 113.5 143.52 L 165.83 143.52 L 165.83 263.25 L 198.67 263.25 Z" fill="#ffffff"/>
+              <path d="M 198.67 143.52 L 251 143.52 L 251 110.66 L 198.67 110.66 L 198.67 63 L 165.83 63 L 165.83 110.66 L 113.5 110.66 L 113.5 143.52 L 165.83 143.52 L 165.83 263.25 L 198.67 263.25 Z" stroke="black" stroke-linecap="butt" stroke-linejoin="round" stroke-width="2"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

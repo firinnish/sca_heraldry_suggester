@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xl="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" version="1.1" viewBox="34 60.75 296.5 297" width="296.5" height="297">
+  <defs>
+    <clipPath id="artboard_clip_path">
+      <path d="M 34 60.75 L 330.5 60.75 L 330.5 357.75 L 34 357.75 Z"/>
+    </clipPath>
+  </defs>
+  <g id="Cross_Potent_(1)" stroke-opacity="1" stroke="none" stroke-dasharray="none" fill="none" fill-opacity="1">
+    <title>Cross Potent (1)</title>
+    <g id="Cross_Potent_(1)_Layer_2" clip-path="url(#artboard_clip_path)">
+      <title>Layer 2</title>
+      <g id="Graphic_14">
+        <title>path15</title>
+        <path d="M 209.18 236.18 L 274.66 236.18 L 274.66 265.77 L 328.5 265.77 L 328.5 236.18 L 328.5 152.73 L 274.66 152.73 L 274.66 182.34 L 209.18 182.34 L 209.18 116.84 L 238.77 116.84 L 238.77 63 L 209.18 63 L 125.73 63 L 125.73 116.84 L 155.34 116.84 L 155.34 182.34 L 89.84 182.34 L 89.84 152.73 L 36 152.73 L 36 265.77 L 89.84 265.77 L 89.84 236.18 L 155.34 236.18 L 155.34 301.66 L 125.73 301.66 L 125.73 355.5 L 238.77 355.5 L 238.77 301.66 L 209.18 301.66 Z" fill="#ffffff"/>
+        <path d="M 209.18 236.18 L 274.66 236.18 L 274.66 265.77 L 328.5 265.77 L 328.5 236.18 L 328.5 152.73 L 274.66 152.73 L 274.66 182.34 L 209.18 182.34 L 209.18 116.84 L 238.77 116.84 L 238.77 63 L 209.18 63 L 125.73 63 L 125.73 116.84 L 155.34 116.84 L 155.34 182.34 L 89.84 182.34 L 89.84 152.73 L 36 152.73 L 36 265.77 L 89.84 265.77 L 89.84 236.18 L 155.34 236.18 L 155.34 301.66 L 125.73 301.66 L 125.73 355.5 L 238.77 355.5 L 238.77 301.66 L 209.18 301.66 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      </g>
+    </g>
+  </g>
+</svg>
