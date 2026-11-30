@@ -155,13 +155,14 @@ export function ordinaryGroup(ordinary, tincture, { role = null, place = null, c
 
 export function chargeGroup({ charge, name = charge, plural = '', category = '', posture = '',
                               inverted = false, mirror = false, turned = null, art = null, artInverted = false,
-                              artPosture = posture, part = null,
+                              artPosture = posture, part = null, points = null,
                               number = 1, tincture, role = null, place = null, charged = null, arranged = null }) {
   checkChargeTincture(tincture);
   if (arranged !== null && !ARRANGEMENTS[arranged]) throw new Error('Unknown arrangement: ' + arranged);
   if (turned !== null && !ORIENTATIONS[turned]) throw new Error('Unknown orientation: ' + turned);
   return { kind: 'charge', charge, name, plural, category, posture, inverted, mirror, turned,
-           art, artInverted, artPosture, part, number, tincture, role, place, charged, arranged };
+           art, artInverted, artPosture, part, number, tincture, role, place, charged, arranged,
+           ...(points ? { points } : {}) };
 }
 
 // ---- What each group on the field is ---------------------------------------------
@@ -221,8 +222,13 @@ export const isArranged = groups => roles(groups).every(r => r.chosen);
 // A charge group made from a row of charges.csv and (optionally) a picture
 // row from art.csv, as returned by loadLibrary() in art.js.
 export function chargeGroupFromLibrary(charge, picture, options) {
+  // A mullet has five points unless the blazon says otherwise: "a mullet of
+  // six points", "three mullets of eight points".
+  const points = picture && picture.points && picture.points !== 5 ? picture.points : null;
+  const of = points ? ' ' + picture.pointed : '';
   return chargeGroup({
-    charge: charge.id, name: charge.name, plural: charge.plural, category: charge.oanda_category,
+    charge: charge.id, name: charge.name + of, plural: points ? (charge.plural || charge.name + 's') + of : charge.plural,
+    category: charge.oanda_category, points,
     posture: picture ? picture.posture : '',
     artPosture: picture ? picture.posture : '',
     art: picture ? picture.file : null,

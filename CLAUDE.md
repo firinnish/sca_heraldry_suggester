@@ -715,3 +715,20 @@ Read README.md for the layout and ROADMAP.md for what is built and what is next.
   standard form, and Ansteorra (its published PDF is encrypted
   with an empty password, which pdf-lib cannot open: the copy here was saved
   without it, and has no fields). Forms must be named `<kingdom>_device_form.pdf`.
+
+## From early users' feedback (29 November 2026)
+- A PART DIVIDED AGAIN is divided across its own middle, not the shield's
+  (`insidePart` in `geometry.js`: the line cuts the part into equal halves, at
+  the slant of the maintainer's sketches; patterns, and parts in several
+  pieces such as a quarter, are as before).
+- A background with no room for the colours asked for has no card; one
+  message under the list says some are hidden (`bgHidden`).
+- An arrangement the tools cannot draw has no picture (`drawable`).
+- "hide all unavailable options" (`state.hideUnavailable`) hides what is greyed.
+- A BORDURE can be semy (`semyRound` in `layout.js`): one evenly spaced row.
+- MULLETS have a number of points: read from the picture's name (`points` in
+  `art.js`), in the blazon ("of six points") and the search ("of 6").
+  `POINTS` in `tools/import_tha.py` brings the pictures in.
+- Browsers keep files for 10 minutes: a page that imports a NEW name from an
+  existing file breaks for anyone holding the old copy. Avoid new exports on
+  a page's import list where something else will do.

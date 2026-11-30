@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xl="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" version="1.1" viewBox="36 72 292.5 288" width="292.5" height="288">
+  <defs>
+    <clipPath id="artboard_clip_path">
+      <path d="M 36 72 L 328.5 72 L 328.5 360 L 36 360 Z"/>
+    </clipPath>
+  </defs>
+  <g id="Mullet_of_8_Points_(2)" stroke-opacity="1" stroke="none" stroke-dasharray="none" fill="none" fill-opacity="1">
+    <title>Mullet of 8 Points (2)</title>
+    <g id="Mullet_of_8_Points_(2)_Layer_2" clip-path="url(#artboard_clip_path)">
+      <title>Layer 2</title>
+      <g id="Group_18">
+        <g id="Graphic_27">
+          <path d="M 182.25 74.25 L 199.38 174.65 L 282.48 115.77 L 223.6 198.87 L 324 216 L 223.6 233.13 L 282.48 316.23 L 199.38 257.35 L 182.25 357.75 L 165.12 257.35 L 82.02 316.23 L 140.9 233.13 L 40.5 216 L 140.9 198.87 L 82.02 115.77 L 165.12 174.65 Z" fill="#ffffff"/>
+          <path d="M 182.25 74.25 L 199.38 174.65 L 282.48 115.77 L 223.6 198.87 L 324 216 L 223.6 233.13 L 282.48 316.23 L 199.38 257.35 L 182.25 357.75 L 165.12 257.35 L 82.02 316.23 L 140.9 233.13 L 40.5 216 L 140.9 198.87 L 82.02 115.77 L 165.12 174.65 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        </g>
+        <g id="Graphic_26">
+          <path d="M 182.25 74.25 L 182.25 216 L 199.21 175.11 Z" fill="#e1e1e1"/>
+          <path d="M 182.25 74.25 L 182.25 216 L 199.21 175.11 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        </g>
+        <g id="Graphic_25">
+          <path d="M 282.48 115.77 L 182.25 216 L 223.16 199.08 Z" fill="#e1e1e1"/>
+          <path d="M 282.48 115.77 L 182.25 216 L 223.16 199.08 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        </g>
+        <g id="Graphic_24">
+          <path d="M 324 216 L 182.25 216 L 223.14 232.96 Z" fill="#e1e1e1"/>
+          <path d="M 324 216 L 182.25 216 L 223.14 232.96 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        </g>
+        <g id="Graphic_23">
+          <path d="M 282.48 316.23 L 182.25 216 L 199.17 256.91 Z" fill="#e1e1e1"/>
+          <path d="M 282.48 316.23 L 182.25 216 L 199.17 256.91 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        </g>
+        <g id="Graphic_22">
+          <path d="M 182.25 357.75 L 182.25 216 L 165.29 256.89 Z" fill="#e1e1e1"/>
+          <path d="M 182.25 357.75 L 182.25 216 L 165.29 256.89 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        </g>
+        <g id="Graphic_21">
+          <path d="M 82.02 316.23 L 182.25 216 L 141.34 232.92 Z" fill="#e1e1e1"/>
+          <path d="M 82.02 316.23 L 182.25 216 L 141.34 232.92 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        </g>
+        <g id="Graphic_20">
+          <path d="M 40.5 216 L 182.25 216 L 141.36 199.04 Z" fill="#e1e1e1"/>
+          <path d="M 40.5 216 L 182.25 216 L 141.36 199.04 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        </g>
+        <g id="Graphic_19">
+          <path d="M 82.02 115.77 L 182.25 216 L 165.33 175.09 Z" fill="#e1e1e1"/>
+          <path d="M 82.02 115.77 L 182.25 216 L 165.33 175.09 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

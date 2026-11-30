@@ -33,6 +33,9 @@
   header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; }
   h1 { font-size: 1.3rem; margin: 0; }
   h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  /* "hide all unavailable options": whatever is greyed goes (but not what is chosen) */
+  .hide-unavailable .greyed:not([aria-pressed="true"]), .hide-unavailable option:disabled { display: none; }
+  #hideUnavailable[aria-pressed="true"] { border-color: var(--accent); background: #f3f0fa; }
   .herald { font-size: 0.85rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
   .head-right { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
   .mode-link { font-size: 0.8rem; color: var(--accent); }
@@ -209,6 +212,7 @@
     <div class="head-left">
       <div><h1 id="title"></h1><a class="mode-link" id="modeLink" href="../searchonly/"></a></div>
       <button class="plain-btn" type="button" id="clearAll" data-clear></button>
+      <button class="plain-btn" type="button" id="hideUnavailable" data-hide-unavailable aria-pressed="false"></button>
     </div>
     <div class="head-right">
       <label class="herald"><input type="checkbox" id="herald"> <span id="heraldLabel"></span></label>
@@ -277,7 +281,10 @@ const TEXT = {
   bgSearch: 'Type to find a field description',
   bgSemy: 'semy of charges',
   bgSemyHelp: 'Pick which charge under "What charges are on the field?" below.',   // DRAFT (shown once "semy of charges" is picked)
-  bgNoRoom: 'It has no room for all the colours chosen',                // DRAFT
+  bgHidden: (most, picked) => `Some backgrounds are hidden because they can only contain ${most} colour${most === 1 ? '' : 's'} and you have selected ${picked}. Choose fewer background colours to show them.`, // (the maintainer's words, 29 November 2026)
+  // (a user's words, 29 November 2026)
+  hideUnavailable: 'hide all unavailable options',
+  points: 'points',                                                     // DRAFT (how many points a mullet has)
   bgNoMatch: 'No background matches that.',                             // DRAFT
   swapParts: 'Swap the parts',
   partLabel: n => `part ${n}`,
@@ -545,6 +552,7 @@ const NUMBERS = [1, 2, 3, 4, 5, 6, SEMY];  // the "How many?" buttons
 // grey, and the suggestions fill it in at random.
 const state = {
   herald: false,
+  hideUnavailable: false,      // leave out everything that would be greyed
   shieldColours: [],     // question 1: tinctures that may be used anywhere
   // The background: ONE description of it (a field from core/shield.js:
   // plain, or a division whose parts are fields), in which any colour may
@@ -1184,7 +1192,9 @@ function bgMenu(attr, current, groups, lines) {
 // is fixed (the palette, the charges chosen); `hiding` leaves out what
 // cannot be chosen instead of greying it.
 function fieldCard({ attrs, label, on, template, about, hiding }) {
-  if (!template) return hiding && !on ? '' : card({ attrs, shield: null, label, on, why: TEXT.bgNoRoom });
+  // (no box for a background that cannot hold the colours asked for: one
+  // message under the list instead. The maintainer, 29 November 2026.)
+  if (!template) return '';
   const args = found => ({ attrs, label, on, shield: found && { field: found.shield.field, groups: [] },
     problems: found ? found.problems : [], why: found === null ? TEXT.rules['not-possible'] : null });
   return lazyCard('division', 'bg', { ...about, template }, args,
@@ -1215,6 +1225,11 @@ function renderDivisionPanel() {
     return fieldCard({ attrs, label, on, template, about, hiding });
   }).join('');
 
+  // How many colours each background left out can hold, for the message.
+  const holds = e => (e.division ? DIVISIONS[e.division].parts : e.pattern ? 2 : e.tincture ? (TINCTURES[e.tincture].pair || [1]).length : 1);
+  const left = list.filter(e => !e.semy && !bgTemplate(e, has) && holds(e) < has.length).map(holds);
+  const hiddenNote = left.length ? `<p class="note">${esc(TEXT.bgHidden(Math.max(...left), has.length))}</p>` : '';
+
   // With three or four colours to contain, a few backgrounds that hold them
   // all by dividing one part again ("per pale argent and barry sable and
   // Or"); picking one puts it in the questions, where it can be changed.
@@ -1237,7 +1252,7 @@ function renderDivisionPanel() {
   let html = `<h2>${esc(TEXT.dividedHeading)}</h2>` +
     `<div class="must-row"><span class="pick-label">${esc(TEXT.bgMust)}</span><div class="strip">${chips.map(chip).join('')}</div></div>` +
     `<input type="search" id="bgFilter" value="${esc(state.bgFilter)}" placeholder="${esc(TEXT.bgSearch)}" aria-label="${esc(TEXT.bgSearch)}" style="margin-top:0">`;
-  const grid = `<div class="row">${cards}</div>` + (list.length ? '' : `<p class="note">${esc(TEXT.bgNoMatch)}</p>`) + nested;
+  const grid = `<div class="row">${cards}</div>` + (list.length ? '' : `<p class="note">${esc(TEXT.bgNoMatch)}</p>`) + nested + hiddenNote;
   html += `<div class="picker">${bgMenu('data-bg-view', q ? '' : state.bgView, BG_GROUPS, true)}<div class="picker-grid" id="bgGrid">${grid}</div></div>`;
   html += bgPickedBox();
 
@@ -1454,7 +1469,7 @@ function choiceName(choice, plural = false) {
   const charge = library.charges.find(c => c.id === choice.id);
   const picture = pictureRow(choice.file);
   const name = charge ? (plural ? (charge.plural || charge.name + 's') : charge.name).toLowerCase() : choice.id;
-  return [name, picture && !choice.noPosture && picture.posture].filter(Boolean).join(' ');
+  return [name, picture && picture.pointed, picture && !choice.noPosture && picture.posture].filter(Boolean).join(' ');
 }
 
 // ---- The list of charges to pick from ---------------------------------------------
@@ -1700,6 +1715,14 @@ function posturesOf(id) {
   return first;
 }
 
+// The first picture of a mullet with each number of points, fewest first
+// (nothing for any other charge).
+function pointsOf(id) {
+  const first = new Map();
+  for (const p of picturesOf(id)) if (p.points && !first.has(p.points)) first.set(p.points, p);
+  return new Map([...first].sort((a, b) => a[0] - b[0]));
+}
+
 function stanceRows(slot, item) {
   const choice = item.choice, now = pictureRow(choice.file);
   if (!now) return '';
@@ -1712,7 +1735,13 @@ function stanceRows(slot, item) {
       [...postures].map(([posture, p]) => opt(p.file, posture || TEXT.asDrawn, !choice.noPosture && postureOf(now) === posture)).join('') +
       opt('', TEXT.dontSpecify, !!choice.noPosture) + `</select>`);
   }
-  const drawings = picturesOf(choice.id).filter(p => postureOf(p) === postureOf(now));
+  // A mullet: how many points.
+  const points = pointsOf(choice.id);
+  if (points.size > 1) {
+    html += row('points', `${TEXT.points}:`, `<select id="points${slot}" data-posture-select="${slot}">` +
+      [...points].map(([n, p]) => opt(p.file, n, n === now.points)).join('') + `</select>`);
+  }
+  const drawings = picturesOf(choice.id).filter(p => postureOf(p) === postureOf(now) && p.points === now.points);
   if (drawings.length > 1) {
     html += row('art', TEXT.artLabel, `<select id="art${slot}" data-art-select="${slot}">` +
       drawings.map(p => opt(p.file, artName(p), p.file === now.file)).join('') + `</select>`);
@@ -1749,12 +1778,15 @@ function explorerBox(slot) {
   };
   const section = (label, cards) => (cards.length ? `<div class="row-label">${esc(label)}</div><div class="row">${cards.join('')}</div>` : '');
   const postures = [...posturesOf(choice.id)];
-  const drawings = picturesOf(choice.id).filter(p => postureOf(p) === postureOf(now));
+  const points = [...pointsOf(choice.id)];
+  const drawings = picturesOf(choice.id).filter(p => postureOf(p) === postureOf(now) && p.points === now.points);
   const turn = id => pictured({ ...choice, turned: id }, `data-turn="${id || ''}"`, id ? ORIENTATIONS[id].name : TEXT.asDrawn, (choice.turned || null) === id);
   return `<div class="explorer" id="explorer"><div class="slot-head"><span>${esc(TEXT.exploreHeading(choiceName(choice)))}</span>` +
     `<button class="link-btn" type="button" data-explore="${slot}">${esc(TEXT.exploreClose)}</button></div>` +
     section(TEXT.explorePosture, postures.length > 1 ? postures.map(([posture, p]) =>
       pictured({ ...choice, file: p.file, noPosture: false }, `data-pick-file="${esc(p.file)}"`, posture || TEXT.asDrawn, !choice.noPosture && postureOf(now) === posture)) : []) +
+    section(TEXT.points, points.length > 1 ? points.map(([n, p]) =>
+      pictured({ ...choice, file: p.file }, `data-pick-file="${esc(p.file)}"`, n, n === now.points)) : []) +
     section(TEXT.exploreArt, drawings.length > 1 ? drawings.map(p =>
       pictured({ ...choice, file: p.file }, `data-pick-file="${esc(p.file)}"`, p.from === 'own' ? TEXT.artOurs('').trim() : p.artist || p.name || '', p.file === now.file)) : []) +
     section(TEXT.exploreOrientation, [turn(null), ...turnsFor(now).map(turn),
@@ -2056,6 +2088,11 @@ function renderChargePanel() {
 //   * with two or more kinds, every way they can go together, so that nobody
 //     needs to know the words "primary", "secondary" and "tertiary".
 
+// The picture of an arrangement, unless it is one the tools cannot draw (a
+// picture over "cannot draw this" reads as a contradiction: a user, 29
+// November 2026).
+const drawable = found => (found && !found.problems.some(p => p.id === 'arrangement-unsupported') ? found.shield : null);
+
 // A row of pictures for each charge whose own charges can be arranged: the
 // usual way for that many, then each named arrangement. Only charges that can
 // be in the middle of the shield have a choice so far (ROADMAP item 7), and a
@@ -2082,7 +2119,7 @@ function arrangedRows(c, current) {
         // (the usual way is shown with three if how many has not been chosen)
         const set = id === 'usual' ? { arranged: id, number: item.number || 3 } : { arranged: id };
         return lazyCard('arrange', 'charge-arranged', { ...c, items: wantedItems({ slot, set }) }, found => ({
-          attrs: `data-slot="${slot}" data-arranged="${id}"`, shield: found && found.shield,
+          attrs: `data-slot="${slot}" data-arranged="${id}"`, shield: drawable(found),
           label: id !== 'usual' ? ARRANGEMENTS[id].name : (USUAL_ARRANGEMENT[item.number] || TEXT.arrangedUsual), on: item.arranged === id,
           problems: found ? found.problems : [], why: found === null ? TEXT.rules['not-possible'] : null,
         }));
@@ -2133,7 +2170,7 @@ function renderArrangePanel() {
     shownArrangements = [...ways.filter(sound), ...ways.filter(way => !sound(way))].slice(0, MAX_CARDS);
     html += `<div class="row">` + shownArrangements.map((way, k) =>
       lazyCard('arrange', 'arrangement', { ...c, arrangement: way }, found => ({
-        attrs: `data-arrangement="${k}"`, shield: found && found.shield, label: label(way, found && found.shield),
+        attrs: `data-arrangement="${k}"`, shield: drawable(found), label: label(way, found && found.shield),
         on: sameArrangement(way, current), problems: found ? found.problems : [], why: found === null ? TEXT.rules['not-possible'] : null,
       }))).join('') + `</div>`;
   }
@@ -2395,6 +2432,8 @@ function fewReason() {
 }
 
 function render() {
+  document.body.classList.toggle('hide-unavailable', state.hideUnavailable);
+  $('hideUnavailable').setAttribute('aria-pressed', String(!!state.hideUnavailable));
   // How long each part took, in milliseconds, is kept in window.renderTimes
   // (for whoever next needs to find out why the page feels slow).
   const times = {};
@@ -2417,7 +2456,7 @@ function render() {
 // lists are showing or filtered by, and the suggestions themselves.
 // ("clear all" clears the answers, and so what is kept, as before.)
 const DESIGN_KEY = 'shieldpainterDesign';
-const KEPT = ['herald', 'shieldColours', 'field', 'fieldColours', 'fieldUnspecified', 'items', 'noCharge',
+const KEPT = ['herald', 'hideUnavailable', 'shieldColours', 'field', 'fieldColours', 'fieldUnspecified', 'items', 'noCharge',
   'arrangement', 'arrangementUnspecified', 'mode', 'extraTinctures', 'maker', 'pinned'];
 function keepDesign() {
   try {
@@ -2842,6 +2881,9 @@ document.addEventListener('click', e => {
     choosePalette(d.palette);
     state.showPalettes = false;
     refocus = '[data-palettes]';
+  } else if ('hideUnavailable' in d) {
+    state.hideUnavailable = !state.hideUnavailable;
+    refocus = '#hideUnavailable';
   } else if ('reroll' in d) {
     state.epoch++;
     refocus = '[data-reroll]';
@@ -3011,6 +3053,7 @@ choosePalette(saved || DEFAULT_PALETTE, false);
 $('title').textContent = TEXT.title;
 $('modeLink').textContent = TEXT.modeLink;
 $('clearAll').textContent = TEXT.clearAll;
+$('hideUnavailable').textContent = TEXT.hideUnavailable;
 $('heraldLabel').textContent = TEXT.herald;
 
 // "AI disclosure": a small link in the corner that opens a box over the page.

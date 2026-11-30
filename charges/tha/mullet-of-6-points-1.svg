@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xl="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" version="1.1" viewBox="49.91 67.5 296.18 342" width="296.18" height="342">
+  <defs>
+    <clipPath id="artboard_clip_path">
+      <path d="M 198 67.5 L 230.66 181.93 L 346.09 153 L 263.32 238.5 L 346.09 324 L 230.66 295.07 L 198 409.5 L 165.34 295.07 L 49.91 324 L 132.68 238.5 L 49.91 153 L 165.34 181.93 Z"/>
+    </clipPath>
+  </defs>
+  <g id="Mullet_of_6_Points_(1)" stroke-opacity="1" stroke="none" stroke-dasharray="none" fill="none" fill-opacity="1">
+    <title>Mullet of 6 Points (1)</title>
+    <g id="Mullet_of_6_Points_(1)_Layer_2" clip-path="url(#artboard_clip_path)">
+      <title>Layer 2</title>
+      <g id="Graphic_17">
+        <path d="M 198 76.5 L 228.94 184.91 L 338.3 157.5 L 259.88 238.5 L 338.3 319.5 L 228.94 292.09 L 198 400.5 L 167.06 292.09 L 57.7 319.5 L 136.12 238.5 L 57.7 157.5 L 167.06 184.91 Z" fill="#ffffff"/>
+        <path d="M 198 76.5 L 228.94 184.91 L 338.3 157.5 L 259.88 238.5 L 338.3 319.5 L 228.94 292.09 L 198 400.5 L 167.06 292.09 L 57.7 319.5 L 136.12 238.5 L 57.7 157.5 L 167.06 184.91 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      </g>
+    </g>
+  </g>
+</svg>

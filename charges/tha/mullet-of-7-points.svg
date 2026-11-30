@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xl="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" version="1.1" viewBox="31.29 66.83 333.43 325.07" width="333.43" height="325.07">
+  <defs>
+    <clipPath id="artboard_clip_path">
+      <path d="M 198 66.83 L 226.34 178.99 L 331.69 131.22 L 261.68 223.3 L 364.71 275.88 L 249.07 278.56 L 272.19 391.9 L 198 303.15 L 123.81 391.9 L 146.93 278.56 L 31.29 275.88 L 134.32 223.3 L 64.31 131.22 L 169.66 178.99 Z"/>
+    </clipPath>
+  </defs>
+  <g id="Mullet_of_7_Points" stroke-opacity="1" stroke="none" stroke-dasharray="none" fill="none" fill-opacity="1">
+    <title>Mullet of 7 Points</title>
+    <g id="Mullet_of_7_Points_Layer_2" clip-path="url(#artboard_clip_path)">
+      <title>Layer 2</title>
+      <g id="Graphic_17">
+        <path d="M 198 76.5 L 224.85 182.75 L 324.66 137.49 L 258.33 224.73 L 355.94 274.55 L 246.38 277.08 L 268.29 384.46 L 198 300.38 L 127.71 384.46 L 149.62 277.08 L 40.06 274.55 L 137.67 224.73 L 71.34 137.49 L 171.15 182.75 Z" fill="#ffffff"/>
+        <path d="M 198 76.5 L 224.85 182.75 L 324.66 137.49 L 258.33 224.73 L 355.94 274.55 L 246.38 277.08 L 268.29 384.46 L 198 300.38 L 127.71 384.46 L 149.62 277.08 L 40.06 274.55 L 137.67 224.73 L 71.34 137.49 L 171.15 182.75 Z" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      </g>
+    </g>
+  </g>
+</svg>

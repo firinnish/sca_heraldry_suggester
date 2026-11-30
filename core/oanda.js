@@ -281,7 +281,13 @@ function stanceFeatures(group) {
   if (group.kind !== 'charge') return [];
   let posture = postureCode(group.posture, !!group.mirror);
   if (posture && posture.startsWith('naiant') && /^BIRD/.test(group.category || '')) posture = 'bird ' + posture;
-  return [posture, group.turned ? ORIENTATIONS[group.turned].code : null].filter(Boolean);
+  // How many points a mullet has: "a mullet of six points" is STAR:...:of 6.
+  // From nine up the records use several words, but nearly all carry "of 8 or
+  // more". (Counted over every record, 29 November 2026: four 471 of 519,
+  // six 399 of 452, seven 168 of 180, eight 567 of 616; the rest are mostly
+  // records with no codes at all.)
+  const points = group.points ? (group.points <= 8 ? `of ${group.points}` : 'of 8 or more') : null;
+  return [posture, points, group.turned ? ORIENTATIONS[group.turned].code : null].filter(Boolean);
 }
 
 function groupLine(group, field, word, count = group.number) {

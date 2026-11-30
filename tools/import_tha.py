@@ -50,6 +50,11 @@ SITE = 'https://heraldicart.org/'
 # November 2026): used only for pictures with no credit in entries.json.
 PAGE_FOR = {'coronet': 'crown', 'maiden': 'woman', 'pickaxe': 'pick', 'psaltry': 'psaltery'}
 
+# A charge whose pictures differ in their number of points, which the user
+# chooses ("a mullet of six points"): every plain drawing is brought in. (The
+# number is read from the picture's name by core/art.js.)
+POINTS = {'mullet': re.compile(r'^Mullet (\(of \d+ Points, \d+\)|of \d+ Points( \(\d+\))?)$')}
+
 # The words in a picture's name that say how the charge is posed or drawn,
 # not what it is. (Anything else in the name makes it a different charge.)
 VARIANT_WORDS = set('''rampant passant statant couchant courant dormant salient sejant segreant trippant lodged springing
@@ -227,6 +232,17 @@ def main():
         if not first:
             continue
         rows.append(first)
+
+        if key in POINTS:
+            for other in group_files.get(key, []):
+                name = os.path.basename(other)[:-4]
+                # (not "Mullet of 12 Points" beside "Mullet of 12 Points (1)": an old name of the same)
+                again = any(os.path.basename(x)[:-4] == name + ' (1)' for x in group_files[key])
+                if other != source and POINTS[key].match(name) and not again and os.path.isfile(os.path.join(ROOT, *other.split('/'))):
+                    made = take(key, other, label, False, '')
+                    if made:
+                        rows.append(made)
+            continue
 
         # Other pictures of the same charge: the same thing (`core`), posed
         # or drawn another way.

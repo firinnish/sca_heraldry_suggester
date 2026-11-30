@@ -370,7 +370,7 @@ function guessGroups(c, rng, library, field = null) {
     if (as === 'primary' && named) choices = named.numbers.map(n => [n, n === 3 ? 3 : 1]);     // as many as that arrangement takes
     else if (as === 'primary') choices = circled ? [[1, 1]] : [[1, 44], [2, 12], [3, 24], [4, 3], [5, 2], [6, 2], [SEMY, 3]];
     else if (as === 'around') choices = [...aroundNumbers(flat[primary]).map(n => [n, n === 3 ? 6 : 2]), [SEMY, 1]];
-    else if (as === 'on') choices = onNumbers(flat[arrangement[i].on]).filter(n => n <= 4).map(n => [n, n === 1 || n === 3 ? 3 : 1]);
+    else if (as === 'on') choices = onNumbers(flat[arrangement[i].on]).filter(n => n === SEMY || n <= 4).map(n => [n, n === 1 || n === 3 ? 3 : 1]);
     else choices = PLACE_NUMBERS[as].map(n => [n, n === 2 ? 1 : 3]);
     // (Where no number has a default arrangement, one is still guessed, so
     // that the rules can say the arrangement cannot be drawn.)

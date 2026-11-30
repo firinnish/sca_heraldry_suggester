@@ -108,8 +108,9 @@ function patternOf(id, t, lines) {
 
 // `regions` and `key` say which piece of the shield this field fills (a part
 // of a division, a part of that part...), so that a fur's spots can be placed
-// whole inside it rather than cut by its edges.
-function drawField(field, ctx, regions = [], key = 'whole', frame = null) {
+// whole inside it rather than cut by its edges. `inside` says which part of
+// which division it is (geometry.js: a part divided again).
+function drawField(field, ctx, regions = [], key = 'whole', frame = null, inside = null) {
   const lines = ctx.mode === 'lines';
   if (field && field.type === 'plain' && field.tincture !== null && TINCTURES[field.tincture].fur) {
     const t = TINCTURES[field.tincture];
@@ -126,11 +127,11 @@ function drawField(field, ctx, regions = [], key = 'whole', frame = null) {
   // (Only the whole field's own division has a variant, not a part's.)
   const variant = regions.length ? null : ctx.variant;
   // (with the field's complex line, if it has one: "per pale wavy")
-  return divisionShapes(field.division, frame, variant, field.line).map((polygons, i) => {
+  return divisionShapes(field.division, frame, variant, field.line, inside).map((polygons, i) => {
     const clipId = `${ctx.id}-c${ctx.clips++}`, d = pathOf(polygons);
     // (layered shapes, such as orly's, make their pieces by "evenodd": geometry.js)
     ctx.defs.push(`<clipPath id="${clipId}"><path d="${d}"${isLayered(field.division) ? ' clip-rule="evenodd"' : ''}/></clipPath>`);
-    const part = drawField(field.parts[i], ctx, [...regions, polygons], `${key}/${frame || ''}${field.division}${variant || ''}${i}`, frame);
+    const part = drawField(field.parts[i], ctx, [...regions, polygons], `${key}/${frame || ''}${field.division}${variant || ''}${i}`, frame, [...(inside || []), [field.division, i]]);
     // Outlines only: each part draws the line round itself, inside its own
     // edge, so the two halves of every line meet and nothing spills over.
     // (Half of 0.8 from each side: as thick as the line round an ordinary.)

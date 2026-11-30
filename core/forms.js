@@ -184,6 +184,13 @@ export async function makeForm(kingdom, { colour, outline, blazon }) {
   const second = await oneCopy(L, kingdom, await asBytes(outline), blazon, ' (outline copy)');
   const [page] = await doc.copyPages(second, [0]);
   doc.addPage(page);
+  // (copyPages leaves the copied boxes naming a page that is not in the file,
+  // and a PDF reader may then ignore them)
+  const boxes = page.node.Annots();
+  for (let i = 0; boxes && i < boxes.size(); i++) {
+    const box = boxes.lookup(i);
+    if (box instanceof L.PDFDict) box.set(L.PDFName.of('P'), page.ref);
+  }
   if (kingdom.fillable) {
     // The copied page's fields must be listed in the form, or readers ignore them.
     const fields = doc.getForm().acroForm.dict.lookup(L.PDFName.of('Fields'));

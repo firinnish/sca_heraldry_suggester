@@ -23,7 +23,7 @@
 import { getPicture, turnedPicture } from './art.js';
 import { SAMPLES, insideShield, pointInPolygon, samplesInBox, ordinarySamples, ordinaryShapes, suitsDivision, partMap,
          frameCentre, frameName, frameScale, CHIEF_BOTTOM, BASE_TOP, BORDURE_WIDTH, ORLE_GAP, ORLE_WIDTH, ARM_HALF,
-         DIVISION_VARIANTS, divisionShapes, isLayered } from './geometry.js';
+         DIVISION_VARIANTS, divisionShapes, isLayered, bordureInner, bordureRing } from './geometry.js';
 import { TINCTURES, ARRANGEMENTS, SEMY, familyOf, baseTincture, turnFor } from './catalog.js';
 import { roles } from './shield.js';
 import { maskFromPolygons, maskFromPicture, where, and, minus, shieldMask, insetMask, inMask, centroid, heights, sides, sidesAt, cuts,
@@ -291,6 +291,7 @@ const ON_ORDINARY = {
   bend: [1, 2, 3, 4], bendSinister: [1, 2, 3, 4], chevron: [1, 2, 3], chevronInverted: [1, 2, 3],
   cross: [1, 4, 5], saltire: [1, 4, 5], pall: [1, 3], pile: [1],
   canton: [1], gore: [1], flaunches: [2],      // (one on each flaunch)
+  bordure: [SEMY],                             // (round it: see semyRound)
 };
 
 // How many charges can go around this primary group in a default arrangement.
@@ -642,6 +643,46 @@ function placeSemy(shape, region, base = SEMY_EXTENT) {
   return { shape, places: best };
 }
 
+// Strewn over a BORDURE ("a bordure sable semy of lozenges Or"): one row,
+// evenly spaced all the way round, small enough to fit on it wherever they
+// fall ("It's ok if these charges end up quite small": the maintainer, 29
+// November 2026). Upright, starting from the middle of the top; an even
+// number, so that there is one at the point as well.
+const ROUND_GAP = 0.75;            // the gap between two, as a share of a charge's greater measure
+const ROUND_MOST = 40;
+const ROUND_LEAST = 3;
+function semyRound(shape, frame, line) {
+  const loop = bordureRing(frame);                       // half way across the bordure
+  const top = Math.min(...loop.map(p => p[1]));
+  // The way round from the middle of the top, clockwise, as short steps.
+  const lengths = loop.map((p, i) => { const q = loop[(i + 1) % loop.length]; return Math.hypot(q[0] - p[0], q[1] - p[1]); });
+  const total = lengths.reduce((a, b) => a + b, 0);
+  const at = d => {
+    let left = ((d % total) + total) % total;
+    for (let i = 0; i < loop.length; i++) {
+      if (left <= lengths[i]) { const p = loop[i], q = loop[(i + 1) % loop.length], t = lengths[i] ? left / lengths[i] : 0; return [p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])]; }
+      left -= lengths[i];
+    }
+    return loop[0];
+  };
+  let start = 0, nearest = Infinity;
+  for (let k = 0; k < 800; k++) {
+    const [x, y] = at(total * k / 800), off = Math.hypot(x - frameCentre(frame)[0], y - top);
+    if (off < nearest) { nearest = off; start = total * k / 800; }
+  }
+  const edge = insetMask(0);
+  const under = frame ? where(edge, (x, y) => y > CHIEF_BOTTOM) : edge;
+  const band = minus(under, maskFromPolygons([bordureInner(frame, line)]));
+  const probe = probeFor(shape), tall = Math.max(1, 1 / shape.picture.aspect);
+  const set = n => Array.from({ length: n }, (_, k) => at(start + total * k / n));
+  const fit = spots => FILL * Math.min(...spots.map(([x, y]) => largestFit(probe, band, x, y)));
+  let n = ROUND_MOST, spots = set(n), size = fit(spots);
+  // (fewer, until they have the gap between them)
+  while (n > SEMY_FEWEST + 1 && total / n < size * tall * (1 + ROUND_GAP)) { n -= 2; spots = set(n); size = fit(spots); }
+  // (a deep line leaves no room: none, rather than specks)
+  return extentOf(shape.picture, size) >= ROUND_LEAST ? { shape, places: spots.map(([x, y]) => ({ cx: x, cy: y, size, turn: 0 })) } : { shape, places: [] };
+}
+
 // What a placed group covers: a mask (for the groups that must keep clear of
 // it) and its entry in the layout.
 const placedOutline = (shape, p) => turned(shape.outline, p.turn).map(([u, v]) => [p.cx + u * p.size, p.cy + v * p.size]);
@@ -760,7 +801,11 @@ function placeTertiary(host, hostEntry, group, frame, centre, scale, width) {
   const number = group.number || 1;
   let places;
   if (host.kind === 'ordinary') {
-    if (!hostEntry.shapes) return none;                 // on a bordure or orle: not yet
+    if (host.ordinary === 'bordure' && number === SEMY) {
+      const strewn = semyRound(shape, frameName(frame.chief), lineOf(host));
+      return strewn.places.length ? { ok: true, ...chargeParts(shape, strewn.places) } : none;
+    }
+    if (!hostEntry.shapes) return none;                 // on an orle, or a number of them on a bordure: not yet
     // The part of the ordinary that shows: a chief lies over a bordure, a
     // bordure over everything else.
     const seen = host.ordinary === 'chief' ? shieldMask()

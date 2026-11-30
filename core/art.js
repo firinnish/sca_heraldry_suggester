@@ -151,6 +151,8 @@ export async function loadPictures(rows) {
 //             picture not loaded is drawn as a blob).
 // Every row has `shape` (its width divided by its height) when that is known
 // without opening the picture.
+const POINT_WORDS = { 4: 'four', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten', 12: 'twelve', 16: 'sixteen', 20: 'twenty' };
+const pointsIn = a => (a.charge_id === 'mullet' ? Number((/\bof (\d+) Points\b/.exec(a.name || '') || [])[1]) || null : null);
 export async function loadLibrary() {
   const [charges, art, tha] = await Promise.all([
     fetchCSV(LIBRARY_URL + 'charges.csv'),
@@ -162,6 +164,9 @@ export async function loadLibrary() {
   const row = (a, from) => ({
     posture: '', variant: '', ...a, from,
     charge: byId.get(a.charge_id),
+    // ("Mullet of 6 Points (2)": how many points a mullet has; null for anything else)
+    // and `pointed`, how a blazon says it (nothing for the usual five)
+    points: pointsIn(a), pointed: pointsIn(a) && pointsIn(a) !== 5 ? `of ${POINT_WORDS[pointsIn(a)] || pointsIn(a)} points` : '',
     inverted: /\binverted\b/i.test(a.variant || ''),
     shape: Number(a.width) > 0 && Number(a.height) > 0 ? Number(a.width) / Number(a.height) : null,
   });

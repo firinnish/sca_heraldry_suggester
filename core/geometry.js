@@ -506,6 +506,53 @@ function intoFrame(polygons, frame, square = false) {
   return out;
 }
 
+// A PART DIVIDED AGAIN ("per chevron inverted per bend vert and sable and Or").
+// The second line divides the part it is in, not the shield (Meryem and the
+// maintainer, 29 November 2026: "the division needs to go across the center
+// of the section, not across the center of the shield"). So it is moved until
+// it cuts that part into two equal halves, as the maintainer's two sketches
+// do (52 to 48), and a slanting line is made flatter in a wide part, at the
+// sketches' slant (`FLATTER`). Patterns (paly, barry, checky...) cover the
+// part whatever happens, and stay as they are; so does anything in a part
+// that is itself in several pieces (quarterly, per saltire, gyronny).
+const CENTRED = new Set(['perPale', 'perFess', 'perBend', 'perBendSinister', 'perChevron', 'perChevronInverted',
+                         'perSaltire', 'quarterly', 'gyronny', 'perPall', 'perPallInverted']);
+const FLATTER = 0.82;
+const middleOf = list => { const s = [...list].sort((a, b) => a - b); return (s[(s.length - 1) >> 1] + s[s.length >> 1]) / 2; };
+function insidePart(division, parts, inside) {
+  if (!inside || !CENTRED.has(division)) return parts;
+  // The sample points of the part.
+  let points = SAMPLES;
+  for (let i = 0; i < inside.length; i++) {
+    const [outer, part] = inside[i];
+    if (isLayered(outer)) return parts;
+    const shape = divisionShapes(outer, null, null, null, i ? inside.slice(0, i) : null)[part];
+    if (shape.length !== 1) return parts;
+    points = points.filter(([x, y]) => pointInPolygon(x, y, shape[0]));
+  }
+  if (!points.length) return parts;
+  const spread = k => {
+    const mean = points.reduce((s, p) => s + p[k], 0) / points.length;
+    return Math.sqrt(points.reduce((s, p) => s + (p[k] - mean) ** 2, 0) / points.length);
+  };
+  const down = Math.max(0.4, Math.min(1, FLATTER * spread(1) / spread(0)));
+  const moved = (dx, dy) => parts.map(polygons => polygons.map(p => p.map(([x, y]) => [x + dx, C + (y - C) * down + dy])));
+  if (DIVISION_SHAPES[division]().every(polygons => polygons.length === 1) && parts.length === 2) {
+    // One line: slid across until half the part lies on each side.
+    // (a chevron's point stays in the middle of the part, sideways)
+    const across = division === 'perPale', middle = division.startsWith('perChevron') ? middleOf(points.map(p => p[0])) - C : 0;
+    let low = -W, high = H;
+    for (let i = 0; i < 24; i++) {
+      const t = (low + high) / 2, first = across ? moved(t, 0)[0][0] : moved(middle, t)[0][0];
+      if (points.filter(([x, y]) => pointInPolygon(x, y, first)).length * 2 > points.length) high = t; else low = t;
+    }
+    const t = (low + high) / 2;
+    return across ? moved(t, 0) : moved(middle, t);
+  }
+  // Lines meeting at a point: there, the middle of the part.
+  return moved(middleOf(points.map(p => p[0])) - C, middleOf(points.map(p => p[1])) - C);
+}
+
 // Patterns of squares are never squeezed (the maintainer, November 2026:
 // "it's never correct to squish checky"). Below a chief they stay as they
 // are, which already lines them up with it: its lower edge is the edge of a
@@ -518,12 +565,14 @@ const KEEPS_ITS_SHAPE = new Set(['checky', 'lozengy']);
 // `line` (optional): a complex line to draw the division with (LINE_SHAPES).
 // Only drawing asks for it; the rules and the layout work from the plain
 // shapes, which differ by no more than the depth of the line.
-export function divisionShapes(division, frame = null, variant = null, line = null) {
+// `inside` (optional): for a part of a divided field that is divided again,
+// which part: [[division, part], ...], outermost first (see insidePart).
+export function divisionShapes(division, frame = null, variant = null, line = null, inside = null) {
   if (line === 'plain' || !LINE_SHAPES[line] || division.includes('+') || KEEPS_ITS_SHAPE.has(division)) line = null;
-  const key = `${division}|${frame}|${variant}` + (line ? `|${line}` : '');
+  const key = `${division}|${frame}|${variant}` + (line ? `|${line}` : '') + (inside ? `|in ${JSON.stringify(inside)}` : '');
   if (!divisionCache.has(key)) {
     if (!division.split('+').every(d => DIVISION_SHAPES[d])) throw new Error('No shape for division: ' + division);
-    const plainParts = shapesOf(division, variant);
+    const plainParts = insidePart(division, shapesOf(division, variant), inside);
     // (Orly's shapes are whole outlines one inside another, so each is
     // redrawn along its own length, as a bordure's inner edge is; a small
     // one near the middle gets a shallower line, or it would be all line.)
@@ -721,7 +770,10 @@ const bordureOutline = frame => (frameParts(frame).chief
   ? [[1, CHIEF_BOTTOM], [99, CHIEF_BOTTOM], ...SHIELD_POLYGON.filter(([, y]) => y > CHIEF_BOTTOM)] : SHIELD_POLYGON);
 export function bordureInner(frame = null, line) {
   const key = `${frameParts(frame).chief}|${line}`;
-  if (!bordureCache.has(key)) bordureCache.set(key, linedLoop(insetOutline(bordureOutline(frame), BORDURE_WIDTH), line));
+  if (!bordureCache.has(key)) {
+    const inner = insetOutline(bordureOutline(frame), BORDURE_WIDTH);
+    bordureCache.set(key, LINE_SHAPES[line] ? linedLoop(inner, line) : inner);   // (no line: its plain inner edge)
+  }
   return bordureCache.get(key);
 }
 // The line between the two rings of a bordure PARTED BORDUREWISE ("a bordure
