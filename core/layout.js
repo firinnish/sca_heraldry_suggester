@@ -22,7 +22,7 @@
 
 import { getPicture, turnedPicture } from './art.js';
 import { SAMPLES, insideShield, pointInPolygon, samplesInBox, samplesInside, ordinarySamples, ordinaryShapes, suitsDivision, partMap,
-         frameCentre, frameName, frameScale, CHIEF_BOTTOM, BASE_TOP, BORDURE_WIDTH, ORLE_GAP, ORLE_WIDTH, ARM_HALF,
+         FESS_POINT, frameCentre, frameName, frameScale, CHIEF_BOTTOM, BASE_TOP, BORDURE_WIDTH, ORLE_GAP, ORLE_WIDTH, ARM_HALF,
          DIVISION_VARIANTS, divisionShapes, isLayered, bordureInner, bordureRing } from './geometry.js';
 import { TINCTURES, ARRANGEMENTS, SEMY, familyOf, baseTincture, turnFor } from './catalog.js';
 import { roles, COUNTERCHANGED } from './shield.js';
@@ -869,6 +869,7 @@ function remembered(key, make) {
 // through the chief as well (the maintainer, 30 November 2026).
 const chiefCounterchanged = groups => groups.some(g => g.kind === 'ordinary' && g.ordinary === 'chief' && g.tincture === COUNTERCHANGED);
 
+const ON_LINE_LEAST = 0.45;
 function compose(groups, r, division) {
   const frame = frameOf(groups);
   // The frames shapes are drawn in (geometry.js): the field below a chief and
@@ -924,8 +925,21 @@ function compose(groups, r, division) {
     // November 2026, of two triangles in fess counterchanged on quarterly
     // that lay wholly in the upper quarters). Not where something else (a
     // base, a group in chief or in base) takes up part of that space.
+    // Under a COUNTERCHANGED chief the field is divided at the middle of the
+    // whole shield instead. Charges follow its line if, and only if, the field
+    // is quarterly or per fess; on any other field they stay centred in the
+    // space (the maintainer, 30 November 2026).
+    const followsLine = chiefCounterchanged(groups) && (division === 'quarterly' || division === 'perFess');
     const level = frame.chief && !frame.base && region === frame.mask && !frame.lopsided ? centre[1] : null;
-    const found = remembered(['primary', drawnAs(primary), partKey(primary)].join('|'), () => placeIn(primary, partOf(primary, region), whole || level !== null ? centre : null, frame.taken.includes('canton'), level));
+    const found = remembered(['primary', drawnAs(primary), partKey(primary), followsLine ? 'on the line' : ''].join('|'), () => {
+      const at = y => placeIn(primary, partOf(primary, region), whole ? centre : y !== null ? [centre[0], y] : null, frame.taken.includes('canton'), y);
+      const inSpace = at(level);
+      if (!followsLine || level === null || !inSpace || !inSpace.places.length) return inSpace;
+      // (charges that would be less than about half the size there, such as
+      // three two and one, have no room on the line and stay in the space)
+      const onLine = at(FESS_POINT[1]);
+      return onLine && onLine.places.length && onLine.places[0].size >= ON_LINE_LEAST * inSpace.places[0].size ? onLine : inSpace;
+    });
     // (a copy: the remembered placing must not be changed by what follows)
     const placed = found && found.places.length ? { shape: found.shape, places: found.places.map(p => ({ ...p })) } : null;
     if (!placed) Object.assign(entries[pi], { ok: false, picture: BLOB_PICTURE, flipY: false, places: [], coverage: [] });
@@ -1181,7 +1195,7 @@ function placeAll(field, groups) {
   const suited = groups.some(g => g.kind === 'ordinary' && suitsDivision(g.ordinary, division));
   // (...and where charges are strewn over one part of it)
   const parted = groups.some(g => g.number === SEMY && Number.isInteger(g.part)) ? division : null;
-  const key = JSON.stringify([suited, parted, groups.map(signature), ...(chiefCounterchanged(groups) ? ['chief counterchanged'] : [])]);
+  const key = JSON.stringify([suited, parted, groups.map(signature), ...(chiefCounterchanged(groups) ? ['chief counterchanged', division] : [])]);
   if (!layoutCache.has(key)) {
     if (layoutCache.size > 3000) layoutCache.clear();
     layoutCache.set(key, compose(groups, r, division));

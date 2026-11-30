@@ -746,10 +746,16 @@ Read README.md for the layout and ROADMAP.md for what is built and what is next.
   (`template` in `export.js`), for OSCAR, which shows see-through as black.
 - Ansteorra's device form now has fields like the others.
 - A CHIEF COUNTERCHANGED is the exception to squeezing the field below a
-  chief: the line goes across the whole shield (`chiefCounterchanged`).
+  chief: the line goes across the whole shield (`chiefCounterchanged`). Charges
+  under it sit on that line only on a quarterly or per fess field.
 - Two charges in fess with NO chief sit where they do on purpose (confirmed).
 - Crowns, coronets and laurel wreaths show a warning on their card
   (`RESTRICTED` in the page, `TEXT.restricted`: the maintainer's words).
 - `import_tha.py` matches "apple tree" to "apple-tree" (75 labelled charges
   had been missed) and holds back six (`HELD`) whose picture does not suit
   their name. LOOK at the pictures of any new batch: the labels can be wrong.
+
+- BIRDS, TREES AND FISH (30 November 2026, awaiting the maintainer's look): an
+  O&A category in charges.csv may carry features (`BIRD:raven`, `DOLPHIN:natural`),
+  read from real records. Left out: pelicans in their piety or vulning
+  (the maintainer must say), anything marked a Step From Core Practice.

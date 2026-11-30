@@ -322,15 +322,18 @@ export function blazonField(field, words = PLACEHOLDER_WORDS, strewn = null) {
 
 const NUMBER_WORDS = { 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six' };
 
+// Names from a person or a place keep their capital: "a Catherine wheel".
+const proper = name => name.split(' ').map(w => (['ukrainian', 'catherine'].includes(w) ? w[0].toUpperCase() + w.slice(1) : w)).join(' ');
+
 // A group without its tincture: "a lion rampant", "three fleurs-de-lys".
 function groupWords(group, words) {
-  const one = (group.kind === 'ordinary' ? ORDINARIES[group.ordinary].name : group.name).toLowerCase();
+  const one = proper((group.kind === 'ordinary' ? ORDINARIES[group.ordinary].name : group.name).toLowerCase());
   // (where charges.csv gives no plural: "compasses", "foxes", not "compasss")
-  const many = group.plural ? group.plural.toLowerCase() : one + (/(s|x|z|ch|sh)$/.test(one) ? 'es' : 's');
+  const many = group.plural ? proper(group.plural.toLowerCase()) : one + (/(s|x|z|ch|sh)$/.test(one) ? 'es' : 's');
   let text;
   // "Or, flaunches azure": a pair is named without its number.
   if (group.kind === 'ordinary' && ORDINARIES[group.ordinary].count === 2) text = ORDINARIES[group.ordinary].plural;
-  else if (group.number === 1) text = (/^[aeiou]/.test(one) ? 'an ' : 'a ') + one;
+  else if (group.number === 1) text = (/^(?!uni|ukr)[aeiou]/i.test(one) ? 'an ' : 'a ') + one;      // ("a unicorn")
   else if (group.number === SEMY) text = 'semy of ' + many;
   else if (group.number === null) text = words.number + ' ' + many;
   else text = (NUMBER_WORDS[group.number] || group.number) + ' ' + many;
